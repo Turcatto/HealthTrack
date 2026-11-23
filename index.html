@@ -40,14 +40,17 @@
     --color-emerald-900: oklch(37.8% 0.077 168.94);
     --color-teal-50: oklch(98.4% 0.014 180.72);
     --color-teal-100: oklch(95.3% 0.051 180.801);
+    --color-teal-200: oklch(91% 0.096 180.426);
     --color-teal-300: oklch(85.5% 0.138 181.071);
     --color-teal-400: oklch(77.7% 0.152 181.912);
     --color-teal-500: oklch(70.4% 0.14 182.503);
     --color-teal-600: oklch(60% 0.118 184.704);
     --color-teal-700: oklch(51.1% 0.096 186.391);
+    --color-teal-800: oklch(43.7% 0.078 188.216);
     --color-teal-900: oklch(38.6% 0.063 188.416);
     --color-sky-50: oklch(97.7% 0.013 236.62);
     --color-sky-100: oklch(95.1% 0.026 236.824);
+    --color-sky-200: oklch(90.1% 0.058 230.902);
     --color-sky-300: oklch(82.8% 0.111 230.318);
     --color-sky-400: oklch(74.6% 0.16 232.661);
     --color-sky-500: oklch(68.5% 0.169 237.323);
@@ -70,6 +73,7 @@
     --color-purple-900: oklch(38.1% 0.176 304.987);
     --color-rose-50: oklch(96.9% 0.015 12.422);
     --color-rose-100: oklch(94.1% 0.03 12.58);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
     --color-rose-300: oklch(81% 0.117 11.638);
     --color-rose-400: oklch(71.2% 0.194 13.428);
     --color-rose-500: oklch(64.5% 0.246 16.439);
@@ -397,6 +401,9 @@
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
   }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
   }
@@ -445,11 +452,23 @@
   .hidden {
     display: none;
   }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
   .table {
     display: table;
   }
   .h-1\.5 {
     height: calc(var(--spacing) * 1.5);
+  }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
   }
   .h-7 {
     height: calc(var(--spacing) * 7);
@@ -487,11 +506,20 @@
   .max-h-\[92vh\] {
     max-height: 92vh;
   }
+  .min-h-\[1rem\] {
+    min-height: 1rem;
+  }
   .min-h-\[4rem\] {
     min-height: 4rem;
   }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
   }
   .w-7 {
     width: calc(var(--spacing) * 7);
@@ -529,6 +557,9 @@
   .min-w-0 {
     min-width: 0px;
   }
+  .min-w-\[7\.5rem\] {
+    min-width: 7.5rem;
+  }
   .flex-1 {
     flex: 1;
   }
@@ -565,6 +596,9 @@
   }
   .grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -642,8 +676,14 @@
     margin-block-start: calc(calc(var(--spacing) * 6) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
+  }
+  .gap-y-1 {
+    row-gap: var(--spacing);
   }
   .gap-y-2 {
     row-gap: calc(var(--spacing) * 2);
@@ -695,6 +735,10 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -706,6 +750,9 @@
   .border-b-2 {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 2px;
+  }
+  .border-amber-200 {
+    border-color: var(--color-amber-200);
   }
   .border-amber-300 {
     border-color: var(--color-amber-300);
@@ -719,6 +766,9 @@
   .border-slate-300 {
     border-color: var(--color-slate-300);
   }
+  .border-teal-200 {
+    border-color: var(--color-teal-200);
+  }
   .border-teal-500 {
     border-color: var(--color-teal-500);
   }
@@ -730,6 +780,9 @@
   }
   .bg-amber-100 {
     background-color: var(--color-amber-100);
+  }
+  .bg-amber-300 {
+    background-color: var(--color-amber-300);
   }
   .bg-amber-500 {
     background-color: var(--color-amber-500);
@@ -764,6 +817,9 @@
   .bg-rose-100 {
     background-color: var(--color-rose-100);
   }
+  .bg-rose-300 {
+    background-color: var(--color-rose-300);
+  }
   .bg-rose-600 {
     background-color: var(--color-rose-600);
   }
@@ -772,6 +828,9 @@
   }
   .bg-sky-100 {
     background-color: var(--color-sky-100);
+  }
+  .bg-sky-200 {
+    background-color: var(--color-sky-200);
   }
   .bg-sky-500 {
     background-color: var(--color-sky-500);
@@ -793,6 +852,9 @@
   }
   .bg-slate-100 {
     background-color: var(--color-slate-100);
+  }
+  .bg-slate-200 {
+    background-color: var(--color-slate-200);
   }
   .bg-slate-800 {
     background-color: var(--color-slate-800);
@@ -830,6 +892,12 @@
       background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
     }
   }
+  .bg-white\/60 {
+    background-color: color-mix(in srgb, #fff 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
   .bg-white\/70 {
     background-color: color-mix(in srgb, #fff 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -850,6 +918,9 @@
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
   }
   .p-3 {
     padding: calc(var(--spacing) * 3);
@@ -917,6 +988,9 @@
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
   }
+  .pr-1\.5 {
+    padding-right: calc(var(--spacing) * 1.5);
+  }
   .pr-3 {
     padding-right: calc(var(--spacing) * 3);
   }
@@ -925,6 +999,9 @@
   }
   .pb-40 {
     padding-bottom: calc(var(--spacing) * 40);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
   }
   .pl-8 {
     padding-left: calc(var(--spacing) * 8);
@@ -937,6 +1014,9 @@
   }
   .text-right {
     text-align: right;
+  }
+  .align-middle {
+    vertical-align: middle;
   }
   .font-sans {
     font-family: var(--font-sans);
@@ -1007,6 +1087,9 @@
   .text-amber-600 {
     color: var(--color-amber-600);
   }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
   .text-amber-800 {
     color: var(--color-amber-800);
   }
@@ -1055,6 +1138,9 @@
   .text-sky-800 {
     color: var(--color-sky-800);
   }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
   .text-slate-400 {
     color: var(--color-slate-400);
   }
@@ -1079,8 +1165,14 @@
   .text-teal-700 {
     color: var(--color-teal-700);
   }
+  .text-teal-800 {
+    color: var(--color-teal-800);
+  }
   .text-white {
     color: var(--color-white);
+  }
+  .capitalize {
+    text-transform: capitalize;
   }
   .uppercase {
     text-transform: uppercase;
@@ -1108,6 +1200,10 @@
     --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-teal-600\/20 {
     --tw-shadow-color: color-mix(in srgb, oklch(60% 0.118 184.704) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1119,6 +1215,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-900) 40%, transparent) var(--tw-shadow-alpha), transparent);
     }
+  }
+  .ring-teal-500 {
+    --tw-ring-color: var(--color-teal-500);
   }
   .ring-offset-2 {
     --tw-ring-offset-width: 2px;
@@ -1207,6 +1306,9 @@
     }
     .hover\:bg-slate-200:hover {
       background-color: var(--color-slate-200);
+    }
+    .hover\:bg-slate-300:hover {
+      background-color: var(--color-slate-300);
     }
     .hover\:bg-teal-50:hover {
       background-color: var(--color-teal-50);
@@ -1363,6 +1465,12 @@
   .dark\:border-amber-700:where(.dark, .dark *) {
     border-color: var(--color-amber-700);
   }
+  .dark\:border-amber-800:where(.dark, .dark *) {
+    border-color: var(--color-amber-800);
+  }
+  .dark\:border-slate-500:where(.dark, .dark *) {
+    border-color: var(--color-slate-500);
+  }
   .dark\:border-slate-600:where(.dark, .dark *) {
     border-color: var(--color-slate-600);
   }
@@ -1378,10 +1486,19 @@
   .dark\:border-slate-800:where(.dark, .dark *) {
     border-color: var(--color-slate-800);
   }
+  .dark\:border-teal-800:where(.dark, .dark *) {
+    border-color: var(--color-teal-800);
+  }
   .dark\:bg-amber-900\/20:where(.dark, .dark *) {
     background-color: color-mix(in srgb, oklch(41.4% 0.112 45.904) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-amber-900) 20%, transparent);
+    }
+  }
+  .dark\:bg-amber-900\/40:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(41.4% 0.112 45.904) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-900) 40%, transparent);
     }
   }
   .dark\:bg-emerald-900\/30:where(.dark, .dark *) {
@@ -1444,6 +1561,12 @@
   .dark\:bg-slate-700:where(.dark, .dark *) {
     background-color: var(--color-slate-700);
   }
+  .dark\:bg-slate-700\/30:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-700) 30%, transparent);
+    }
+  }
   .dark\:bg-slate-700\/40:where(.dark, .dark *) {
     background-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1469,6 +1592,12 @@
     background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-slate-800) 50%, transparent);
+    }
+  }
+  .dark\:bg-slate-800\/60:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-800) 60%, transparent);
     }
   }
   .dark\:bg-slate-800\/80:where(.dark, .dark *) {
@@ -1519,6 +1648,9 @@
   .dark\:text-amber-200:where(.dark, .dark *) {
     color: var(--color-amber-200);
   }
+  .dark\:text-amber-300:where(.dark, .dark *) {
+    color: var(--color-amber-300);
+  }
   .dark\:text-amber-400:where(.dark, .dark *) {
     color: var(--color-amber-400);
   }
@@ -1534,11 +1666,17 @@
   .dark\:text-purple-400:where(.dark, .dark *) {
     color: var(--color-purple-400);
   }
+  .dark\:text-rose-200:where(.dark, .dark *) {
+    color: var(--color-rose-200);
+  }
   .dark\:text-rose-300:where(.dark, .dark *) {
     color: var(--color-rose-300);
   }
   .dark\:text-rose-400:where(.dark, .dark *) {
     color: var(--color-rose-400);
+  }
+  .dark\:text-sky-200:where(.dark, .dark *) {
+    color: var(--color-sky-200);
   }
   .dark\:text-sky-300:where(.dark, .dark *) {
     color: var(--color-sky-300);
@@ -1557,6 +1695,15 @@
   }
   .dark\:text-slate-400:where(.dark, .dark *) {
     color: var(--color-slate-400);
+  }
+  .dark\:text-slate-500:where(.dark, .dark *) {
+    color: var(--color-slate-500);
+  }
+  .dark\:text-slate-600:where(.dark, .dark *) {
+    color: var(--color-slate-600);
+  }
+  .dark\:text-teal-200:where(.dark, .dark *) {
+    color: var(--color-teal-200);
   }
   .dark\:text-teal-300:where(.dark, .dark *) {
     color: var(--color-teal-300);
@@ -1578,6 +1725,9 @@
       .dark\:hover\:bg-indigo-900\/60:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-indigo-900) 60%, transparent);
       }
+    }
+    .dark\:hover\:bg-slate-500:where(.dark, .dark *):hover {
+      background-color: var(--color-slate-500);
     }
     .dark\:hover\:bg-slate-600:where(.dark, .dark *):hover {
       background-color: var(--color-slate-600);
@@ -1936,6 +2086,44 @@
         <i class="fa-solid fa-plus text-lg"></i> Novo registro
     </button>
 
+    <div id="meds-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4" onclick="if (event.target === this) closeMedsModal()">
+        <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Medicamentos</h3>
+                    <p id="meds-modal-profile" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <button type="button" onclick="closeMedsModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-5">
+                <div id="meds-manage-list" class="space-y-2"></div>
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+                    <p id="med-form-title" class="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">Novo medicamento</p>
+                    <div>
+                        <label for="med-name" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nome *</label>
+                        <input type="text" id="med-name" maxlength="60" placeholder="Ex: Losartana" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="med-dose" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Dose (opcional)</label>
+                        <input type="text" id="med-dose" maxlength="40" placeholder="Ex: 50 mg, 1 comprimido" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="med-time" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Horários *</label>
+                        <div class="flex gap-2">
+                            <input type="time" id="med-time" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                            <button type="button" onclick="addMedTime()" class="px-3 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-600 dark:hover:bg-slate-500 text-xs font-semibold whitespace-nowrap">+ Horário</button>
+                        </div>
+                        <div id="med-times" class="flex flex-wrap gap-2 mt-2"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="saveMed()" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Salvar medicamento</button>
+                        <button type="button" id="med-cancel-btn" onclick="resetMedForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-600 text-xs font-semibold">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200 dark:border-slate-700">
             <h3 id="modal-title" class="text-base font-bold text-slate-900 dark:text-white mb-2">Confirmação</h3>
@@ -2270,7 +2458,7 @@
                 <!-- KPI 3: Média Calorias e Água (7 dias) + Metas -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Média diária (7d)</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hoje</span>
                         <div class="flex items-center gap-2"><button type="button" onclick="openEntryModal('habits')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-teal-600 hover:bg-teal-700 text-white flex items-center gap-1"><i class="fa-solid fa-circle-plus"></i> Registrar</button><div class="w-8 h-8 rounded-lg bg-sky-50 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center">
                             <i class="fa-solid fa-droplet"></i>
                         </div></div>
@@ -2278,8 +2466,8 @@
                     <div class="mt-3 grid grid-cols-2 gap-3">
                         <div>
                             <p class="text-xs text-slate-500 dark:text-slate-400">Água</p>
-                            <p class="text-lg sm:text-xl font-bold text-sky-600 dark:text-sky-400"><span id="kpi-water">--</span> <span class="text-xs font-normal text-slate-500">L/dia</span></p>
-                            <p id="kpi-water-today" class="text-[11px] text-slate-500 dark:text-slate-400">Hoje: -- L</p>
+                            <p class="text-lg sm:text-xl font-bold text-sky-600 dark:text-sky-400"><span id="kpi-water">0</span> <span class="text-xs font-normal text-slate-500">L</span></p>
+                            <p id="kpi-water-today" class="text-[11px] text-slate-500 dark:text-slate-400">Média 7 dias: -- L/dia</p>
                             <div class="flex gap-1 mt-1.5">
                                 <button type="button" onclick="addWater(250)" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">+250 ml</button>
                                 <button type="button" onclick="addWater(500)" class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300">+500 ml</button>
@@ -2296,8 +2484,8 @@
                         </div>
                         <div>
                             <p class="text-xs text-slate-500 dark:text-slate-400">Calorias</p>
-                            <p class="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400"><span id="kpi-calories">--</span> <span class="text-xs font-normal text-slate-500">kcal/dia</span></p>
-                            <p id="kpi-cal-today" class="text-[11px] text-slate-500 dark:text-slate-400">Hoje: -- kcal</p>
+                            <p class="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400"><span id="kpi-calories">0</span> <span class="text-xs font-normal text-slate-500">kcal</span></p>
+                            <p id="kpi-cal-today" class="text-[11px] text-slate-500 dark:text-slate-400">Média 7 dias: -- kcal/dia</p>
                             <div id="kpi-cal-goal-box" class="hidden mt-1.5">
                                 <div class="flex justify-between text-[10px] text-slate-500 mb-0.5">
                                     <span id="kpi-cal-goal-label">Meta: --</span>
@@ -2333,6 +2521,17 @@
                     </div>
                 </div>
 
+            </div>
+            <div id="meds-card" class="mt-4 bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Medicamentos de hoje</h3>
+                        <span id="meds-progress" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300"></span>
+                    </div>
+                    <button type="button" onclick="openMedsModal()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 flex items-center gap-1"><i class="fa-solid fa-pen"></i> Gerenciar</button>
+                </div>
+                <div id="meds-list" class="mt-3 space-y-2"></div>
+                <p class="mt-3 text-[11px] text-slate-500 dark:text-slate-400">Marque ao tomar. A lista volta zerada à meia-noite.</p>
             </div>
         </section>
 
@@ -2425,6 +2624,20 @@
                                     <span class="absolute right-3 top-2 text-xs text-slate-400">mg/dL</span>
                                 </div>
                             </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="bp-arm" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Braço (pressão)</label>
+                                <select id="bp-arm" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none"><option value="">Não informado</option><option value="esq">Esquerdo</option><option value="dir">Direito</option></select>
+                            </div>
+                            <div>
+                                <label for="bp-position" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Posição (pressão)</label>
+                                <select id="bp-position" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none"><option value="">Não informado</option><option value="sentado">Sentado</option><option value="em_pe">Em pé</option><option value="deitado">Deitado</option></select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="glucose-context" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Momento da glicemia</label>
+                            <select id="glucose-context" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none"><option value="">Não informado</option><option value="jejum">Em jejum</option><option value="pre">Antes de comer</option><option value="pos">Após comer</option></select>
                         </div>
                     </div>
 
@@ -2555,6 +2768,18 @@
                 </div>
 
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-semibold text-sm text-slate-900 dark:text-white">Calendário de metas</h3>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onclick="calShift(-1)" aria-label="Mês anterior" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold">‹</button>
+                            <span id="cal-title" class="min-w-[7.5rem] text-center text-xs font-semibold capitalize text-slate-700 dark:text-slate-200"></span>
+                            <button type="button" onclick="calShift(1)" aria-label="Próximo mês" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold">›</button>
+                        </div>
+                    </div>
+                    <div id="goal-calendar"></div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
                     <h3 class="font-semibold text-sm text-slate-900 dark:text-white mb-3">Semana atual vs. semana anterior</h3>
                     <div id="week-compare" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
                 </div>
@@ -2579,7 +2804,7 @@
                 <!-- Gráfico: Glicemia -->
                 <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
                     <h3 class="font-semibold text-sm text-slate-900 dark:text-white mb-1">Glicemia (mg/dL)</h3>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Faixa verde: 70–99 mg/dL (referência em jejum).</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Faixa verde: 70–99 mg/dL (referência em jejum). Os pontos mostram o momento da medição.</p>
                     <div class="relative h-52 w-full mt-3">
                         <canvas id="glucoseChart"></canvas>
                     </div>
@@ -2702,11 +2927,14 @@
             initPWA();
             setCurrentDateTime();
             loadProfilesAndRecords();
+            loadMeds();
             setupFormListener();
             setupProfileFormListener();
             setupModalListeners();
             renderAll();
             showView('resumo');
+            scheduleMidnightRefresh();
+            setInterval(renderMeds, 60000);
             renderBackupBanner();
             initStorage();
             window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(renderCharts, 150); });
@@ -2770,7 +2998,7 @@
                 const v = parseFloat(n[k]);
                 n[k] = (n[k] === null || n[k] === undefined || n[k] === '' || isNaN(v)) ? null : v;
             });
-            ['sleepQuality','activity','notes'].forEach(k => { if (n[k] === undefined || n[k] === '') n[k] = null; });
+            ['sleepQuality','activity','notes','bpArm','bpPosition','glucoseContext'].forEach(k => { if (n[k] === undefined || n[k] === '') n[k] = null; });
             return n;
         }
 
@@ -3197,7 +3425,10 @@
                     sleepHours: getNumVal('sleep-hours'),
                     sleepQuality: document.getElementById('sleep-quality').value || null,
                     activity: document.getElementById('activity').value.trim() || null,
-                    notes: document.getElementById('notes').value.trim() || null
+                    notes: document.getElementById('notes').value.trim() || null,
+                    bpArm: document.getElementById('bp-arm').value || null,
+                    bpPosition: document.getElementById('bp-position').value || null,
+                    glucoseContext: document.getElementById('glucose-context').value || null
                 };
 
                 const hasData = NUM_FIELDS.some(k => entryData[k] !== null) || entryData.sleepQuality || entryData.activity || entryData.notes;
@@ -3327,6 +3558,9 @@
             document.getElementById('sleep-quality').value = rec.sleepQuality ?? '';
             document.getElementById('activity').value = rec.activity ?? '';
             document.getElementById('notes').value = rec.notes ?? '';
+            document.getElementById('bp-arm').value = rec.bpArm ?? '';
+            document.getElementById('bp-position').value = rec.bpPosition ?? '';
+            document.getElementById('glucose-context').value = rec.glucoseContext ?? '';
 
             document.getElementById('form-title').textContent = `Editando Registro — ${getActiveProfile().name}`;
             document.getElementById('submit-btn').innerHTML = '<i class="fa-solid fa-check"></i><span>Atualizar Registro</span>';
@@ -3344,6 +3578,166 @@
             showToast('Registro excluído.', 'info', {
                 label: 'Desfazer',
                 fn: () => { allRecords.push(rec); saveRecords(); renderAll(); showToast('Registro restaurado.'); }
+            });
+        }
+
+        const GLU_CTX = { jejum: 'em jejum', pre: 'antes de comer', pos: 'após comer' };
+        const BP_ARM = { esq: 'braço esquerdo', dir: 'braço direito' };
+        const BP_POS = { sentado: 'sentado', em_pe: 'em pé', deitado: 'deitado' };
+        function bpContext(r) { return [BP_ARM[r.bpArm], BP_POS[r.bpPosition]].filter(Boolean).join(' · '); }
+
+        /* ---------- Medicamentos (checklist diário) ---------- */
+        const MEDS_KEY = 'vitaltrack_meds_v1';
+        const MEDLOG_KEY = 'vitaltrack_medlog_v1';
+        let meds = [];
+        let medLog = {};
+        let medTimesDraft = [];
+        let medEditingId = null;
+
+        function loadMeds() {
+            try {
+                meds = JSON.parse(localStorage.getItem(MEDS_KEY) || '[]');
+                medLog = JSON.parse(localStorage.getItem(MEDLOG_KEY) || '{}');
+            } catch (e) { meds = []; medLog = {}; }
+            if (!Array.isArray(meds)) meds = [];
+            if (!medLog || typeof medLog !== 'object' || Array.isArray(medLog)) medLog = {};
+            meds = meds.filter(m => m && m.id && m.name && Array.isArray(m.times));
+            const limit = dateKey(new Date(Date.now() - 120 * 864e5));
+            Object.keys(medLog).forEach(k => { const d = k.split('|')[1]; if (d && d < limit) delete medLog[k]; });
+        }
+
+        function saveMeds() {
+            try {
+                localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
+                localStorage.setItem(MEDLOG_KEY, JSON.stringify(medLog));
+            } catch (e) { showToast('Não foi possível salvar os medicamentos.', 'error'); }
+        }
+
+        function profileMeds() { return meds.filter(m => m.profileId === activeProfileId); }
+
+        function renderMeds() {
+            const el = document.getElementById('meds-list');
+            if (!el) return;
+            const tk = todayKey(), now = new Date();
+            const nowHM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+            const slots = [];
+            profileMeds().forEach(m => m.times.forEach(t => slots.push({ m, t, key: `${m.id}|${tk}|${t}` })));
+            slots.sort((a, b) => a.t.localeCompare(b.t) || a.m.name.localeCompare(b.m.name));
+            const badge = document.getElementById('meds-progress');
+            if (!slots.length) {
+                badge.classList.add('hidden');
+                el.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum medicamento cadastrado para este perfil. Toque em “Gerenciar” para adicionar.</p>';
+                return;
+            }
+            const done = slots.filter(s => medLog[s.key]).length;
+            badge.textContent = `${done}/${slots.length}`;
+            badge.classList.remove('hidden');
+            el.innerHTML = slots.map(s => {
+                const taken = medLog[s.key], late = !taken && s.t < nowHM;
+                const tone = taken ? 'bg-teal-50 border-teal-200 dark:bg-teal-900/20 dark:border-teal-800' : late ? 'bg-amber-50 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800' : 'bg-white border-slate-200 dark:bg-slate-800 dark:border-slate-700';
+                const dot = taken ? 'bg-teal-600 text-white' : 'border-2 border-slate-300 dark:border-slate-500';
+                const sub = taken ? `${s.t} · tomado às ${esc(taken)}` : late ? `${s.t} · atrasado` : s.t;
+                return `<button type="button" onclick="toggleMed('${esc(s.key)}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border text-left ${tone}">
+                    <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center ${dot}">${taken ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                    <span class="flex-1 min-w-0"><span class="block text-sm font-semibold text-slate-900 dark:text-white truncate">${esc(s.m.name)}${s.m.dose ? ' · ' + esc(s.m.dose) : ''}</span>
+                    <span class="block text-[11px] ${late ? 'text-amber-700 dark:text-amber-300 font-semibold' : 'text-slate-500 dark:text-slate-400'}">${sub}</span></span></button>`;
+            }).join('');
+        }
+
+        function toggleMed(key) {
+            if (medLog[key]) delete medLog[key];
+            else { const n = new Date(); medLog[key] = `${pad2(n.getHours())}:${pad2(n.getMinutes())}`; }
+            saveMeds();
+            renderMeds();
+        }
+
+        function openMedsModal() {
+            document.getElementById('meds-modal-profile').textContent = getActiveProfile().name;
+            resetMedForm();
+            const m = document.getElementById('meds-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMedsModal() {
+            const m = document.getElementById('meds-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            renderMeds();
+        }
+
+        function renderMedsManage() {
+            const list = profileMeds();
+            document.getElementById('meds-manage-list').innerHTML = list.length ? list.map(m => `
+                <div class="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">${esc(m.name)}${m.dose ? ' · ' + esc(m.dose) : ''}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.times.map(esc).join(' • ')}</p>
+                    </div>
+                    <button type="button" onclick="editMed('${esc(m.id)}')" aria-label="Editar" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
+                    <button type="button" onclick="deleteMed('${esc(m.id)}')" aria-label="Excluir" class="w-9 h-9 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('') : '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum medicamento cadastrado ainda.</p>';
+            document.getElementById('med-times').innerHTML = medTimesDraft.map(t => `<span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 text-xs font-semibold">${esc(t)}<button type="button" onclick="removeMedTime('${esc(t)}')" aria-label="Remover horário" class="w-5 h-5 rounded-full bg-white/60 dark:bg-slate-800/60 flex items-center justify-center"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>`).join('');
+        }
+
+        function resetMedForm() {
+            medEditingId = null; medTimesDraft = [];
+            ['med-name', 'med-dose', 'med-time'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('med-form-title').textContent = 'Novo medicamento';
+            document.getElementById('med-cancel-btn').classList.add('hidden');
+            renderMedsManage();
+        }
+
+        function addMedTime() {
+            const v = document.getElementById('med-time').value;
+            if (!v) return;
+            if (!medTimesDraft.includes(v)) medTimesDraft.push(v);
+            medTimesDraft.sort();
+            document.getElementById('med-time').value = '';
+            renderMedsManage();
+        }
+
+        function removeMedTime(t) { medTimesDraft = medTimesDraft.filter(x => x !== t); renderMedsManage(); }
+
+        function saveMed() {
+            addMedTime();
+            const name = document.getElementById('med-name').value.trim();
+            const dose = document.getElementById('med-dose').value.trim();
+            if (!name) return showToast('Informe o nome do medicamento.', 'error');
+            if (!medTimesDraft.length) return showToast('Adicione ao menos um horário.', 'error');
+            if (medEditingId) {
+                const m = meds.find(x => x.id === medEditingId);
+                if (m) { m.name = name; m.dose = dose || null; m.times = medTimesDraft.slice(); }
+            } else {
+                meds.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2), profileId: activeProfileId, name, dose: dose || null, times: medTimesDraft.slice() });
+            }
+            saveMeds();
+            showToast('Medicamento salvo.');
+            resetMedForm();
+            renderMeds();
+        }
+
+        function editMed(id) {
+            const m = meds.find(x => x.id === id);
+            if (!m) return;
+            medEditingId = id; medTimesDraft = m.times.slice();
+            document.getElementById('med-name').value = m.name;
+            document.getElementById('med-dose').value = m.dose || '';
+            document.getElementById('med-form-title').textContent = 'Editando medicamento';
+            document.getElementById('med-cancel-btn').classList.remove('hidden');
+            renderMedsManage();
+            document.getElementById('med-name').focus();
+        }
+
+        function deleteMed(id) {
+            const m = meds.find(x => x.id === id);
+            if (!m) return;
+            openConfirmModal('Excluir medicamento', `Excluir "${m.name}" e o seu histórico de doses tomadas?`, () => {
+                meds = meds.filter(x => x.id !== id);
+                Object.keys(medLog).forEach(k => { if (k.startsWith(id + '|')) delete medLog[k]; });
+                saveMeds();
+                if (medEditingId === id) resetMedForm(); else renderMedsManage();
+                renderMeds();
             });
         }
 
@@ -3367,6 +3761,18 @@
             if (!sel.length && !keys) sel = [...m.keys()].sort().slice(-7);
             return sel.length ? sel.reduce((a, k) => a + m.get(k), 0) / sel.length : null;
         }
+
+        let lastDay = todayKey();
+        function refreshIfNewDay() {
+            if (todayKey() !== lastDay) { lastDay = todayKey(); renderAll(); }
+        }
+        function scheduleMidnightRefresh() {
+            const n = new Date();
+            const next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1);
+            setTimeout(() => { refreshIfNewDay(); scheduleMidnightRefresh(); }, next - n);
+        }
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshIfNewDay(); });
+        window.addEventListener('focus', refreshIfNewDay);
 
         function addWater(ml) {
             const tk = todayKey();
@@ -3470,15 +3876,15 @@
             const avgCal = avgDaily(cDaily, week) ?? avgDaily(cDaily, null);
             const todayWater = wDaily.get(todayKey()) || 0, todayCal = cDaily.get(todayKey()) || 0;
 
-            document.getElementById('kpi-water').textContent = fmtNum(avgWater);
-            document.getElementById('kpi-calories').textContent = avgCal !== null ? Math.round(avgCal) : '--';
-            document.getElementById('kpi-water-today').textContent = `Hoje: ${fmtNum(todayWater, 2)} L`;
-            document.getElementById('kpi-cal-today').textContent = `Hoje: ${Math.round(todayCal)} kcal`;
+            document.getElementById('kpi-water').textContent = String(Math.round(todayWater * 100) / 100).replace('.', ',');
+            document.getElementById('kpi-calories').textContent = Math.round(todayCal);
+            document.getElementById('kpi-water-today').textContent = `Média 7 dias: ${fmtNum(avgWater)} L/dia`;
+            document.getElementById('kpi-cal-today').textContent = `Média 7 dias: ${avgCal !== null ? Math.round(avgCal) : '--'} kcal/dia`;
 
             const waterGoalBox = document.getElementById('kpi-water-goal-box');
             if (activeProf && activeProf.targetWater && activeProf.targetWater > 0) {
                 const wPct = Math.min(100, Math.round((todayWater / activeProf.targetWater) * 100));
-                document.getElementById('kpi-water-goal-label').textContent = `Hoje / meta ${activeProf.targetWater}L`;
+                document.getElementById('kpi-water-goal-label').textContent = `Meta ${activeProf.targetWater} L`;
                 document.getElementById('kpi-water-goal-pct').textContent = `${wPct}%`;
                 document.getElementById('kpi-water-goal-bar').style.width = `${wPct}%`;
                 waterGoalBox.classList.remove('hidden');
@@ -3489,7 +3895,7 @@
             const calGoalBox = document.getElementById('kpi-cal-goal-box');
             if (activeProf && activeProf.targetCalories && activeProf.targetCalories > 0) {
                 const cPct = Math.min(100, Math.round((todayCal / activeProf.targetCalories) * 100));
-                document.getElementById('kpi-cal-goal-label').textContent = `Hoje / meta ${activeProf.targetCalories}`;
+                document.getElementById('kpi-cal-goal-label').textContent = `Meta ${activeProf.targetCalories} kcal`;
                 document.getElementById('kpi-cal-goal-pct').textContent = `${cPct}%`;
                 document.getElementById('kpi-cal-goal-bar').style.width = `${cPct}%`;
                 calGoalBox.classList.remove('hidden');
@@ -3674,9 +4080,11 @@
                     pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(pts[pts.length - 1][0], H - pad.b); ctx.closePath();
                     ctx.fillStyle = d.color + '22'; ctx.fill();
                 }
-                ctx.strokeStyle = d.color; ctx.lineWidth = d.width || 2; ctx.lineJoin = 'round';
-                ctx.setLineDash(d.dash || []); ctx.beginPath();
-                pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]);
+                if (!d.noLine) {
+                    ctx.strokeStyle = d.color; ctx.lineWidth = d.width || 2; ctx.lineJoin = 'round';
+                    ctx.setLineDash(d.dash || []); ctx.beginPath();
+                    pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.setLineDash([]);
+                }
                 if (d.points !== false) { ctx.fillStyle = d.color; pts.forEach(p => { ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, 6.2832); ctx.fill(); }); }
             });
             // legenda
@@ -3700,6 +4108,89 @@
                 tip.style.top = Math.max(0, pad.t - 4) + 'px';
             };
             canvas.onpointerleave = () => { tip.style.display = 'none'; };
+        }
+
+        /* ---------- Calendário de metas ---------- */
+        let calYear = new Date().getFullYear(), calMonth = new Date().getMonth();
+
+        function calShift(d) {
+            const now = new Date();
+            let m = calMonth + d, y = calYear;
+            if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+            if (y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth())) return;
+            calYear = y; calMonth = m;
+            renderGoalCalendar();
+        }
+
+        function goalDayStatus(k, wMap, cMap, prof) {
+            const w = wMap.get(k), c = cMap.get(k);
+            if (w === undefined && c === undefined) return { s: 'empty', w, c };
+            let met = 0, total = 0;
+            if (prof.targetWater > 0) { total++; if ((w || 0) >= prof.targetWater) met++; }
+            if (prof.targetCalories > 0) { total++; if (c !== undefined && c >= prof.targetCalories * 0.85 && c <= prof.targetCalories * 1.05) met++; }
+            return { s: met === total ? 'full' : met > 0 ? 'partial' : 'miss', w, c };
+        }
+
+        function showCalDay(k) {
+            const prof = getActiveProfile(), recs = getProfileRecords();
+            const w = dailyTotals(recs, 'water').get(k), c = dailyTotals(recs, 'calories').get(k);
+            const d = `${k.slice(8, 10)}/${k.slice(5, 7)}`;
+            const parts = [];
+            if (prof.targetWater > 0) parts.push(`água ${w !== undefined ? fmtNum(w, 2) : '0'} L (meta ${prof.targetWater} L)`);
+            if (prof.targetCalories > 0) parts.push(`calorias ${c !== undefined ? Math.round(c) : '0'} kcal (meta ${prof.targetCalories} kcal)`);
+            document.getElementById('cal-detail').textContent = `${d}: ${parts.join(' • ')}`;
+        }
+
+        function renderGoalCalendar() {
+            const box = document.getElementById('goal-calendar');
+            if (!box) return;
+            const prof = getActiveProfile(), recs = getProfileRecords();
+            document.getElementById('cal-title').textContent = new Date(calYear, calMonth, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            if (!(prof.targetWater > 0) && !(prof.targetCalories > 0)) {
+                box.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">Defina uma meta de água ou de calorias em “Metas & Perfil” para acompanhar aqui.</p>';
+                return;
+            }
+            const wMap = dailyTotals(recs, 'water'), cMap = dailyTotals(recs, 'calories');
+            // sequências (a partir do primeiro dia com registro)
+            const firstKey = [...wMap.keys(), ...cMap.keys()].sort()[0];
+            const tk = todayKey();
+            let best = 0, run = 0, cur = 0;
+            if (firstKey) {
+                const start = new Date(+firstKey.slice(0, 4), +firstKey.slice(5, 7) - 1, +firstKey.slice(8, 10));
+                const days = Math.min(900, Math.round((new Date() - start) / 864e5) + 1);
+                const flags = [];
+                for (let i = 0; i < days; i++) flags.push(goalDayStatus(dateKey(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)), wMap, cMap, prof).s === 'full');
+                flags.forEach(f => { run = f ? run + 1 : 0; if (run > best) best = run; });
+                let i = flags.length - 1;
+                if (!flags[i]) i--;
+                while (i >= 0 && flags[i]) { cur++; i--; }
+            }
+            const first = new Date(calYear, calMonth, 1), nDays = new Date(calYear, calMonth + 1, 0).getDate();
+            let fullInMonth = 0, cells = '';
+            for (let i = 0; i < first.getDay(); i++) cells += '<span></span>';
+            const tone = { full: 'bg-teal-600 text-white', partial: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200', miss: 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-200', empty: 'bg-slate-50 text-slate-400 dark:bg-slate-700/40 dark:text-slate-500', today: 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-200' };
+            for (let d = 1; d <= nDays; d++) {
+                const k = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
+                if (k > tk) { cells += `<span class="h-9 flex items-center justify-center text-xs text-slate-300 dark:text-slate-600">${d}</span>`; continue; }
+                let st = goalDayStatus(k, wMap, cMap, prof).s;
+                if (k === tk && st !== 'full') st = 'today';
+                if (st === 'full') fullInMonth++;
+                cells += `<button type="button" onclick="showCalDay('${k}')" class="h-9 rounded-lg text-xs font-semibold ${tone[st]} ${k === tk ? 'ring-2 ring-teal-500' : ''}">${d}</button>`;
+            }
+            const stat = (v, l) => `<div class="rounded-xl bg-slate-50 dark:bg-slate-700/40 p-2.5 text-center"><p class="text-lg font-bold text-slate-900 dark:text-white">${v}</p><p class="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">${l}</p></div>`;
+            box.innerHTML = `
+                <div class="grid grid-cols-3 gap-2 mb-3">${stat(cur, 'dias seguidos (atual)')}${stat(best, 'melhor sequência')}${stat(fullInMonth, 'dias completos no mês')}</div>
+                <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[10px] font-semibold text-slate-400">${['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => `<span>${x}</span>`).join('')}</div>
+                <div class="grid grid-cols-7 gap-1">${cells}</div>
+                <p id="cal-detail" class="mt-3 text-xs text-slate-600 dark:text-slate-300 min-h-[1rem]">Toque em um dia para ver os detalhes.</p>
+                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500 dark:text-slate-400">
+                    <span><b class="inline-block w-2.5 h-2.5 rounded bg-teal-600 align-middle"></b> todas as metas</span>
+                    <span><b class="inline-block w-2.5 h-2.5 rounded bg-amber-300 align-middle"></b> parte das metas</span>
+                    <span><b class="inline-block w-2.5 h-2.5 rounded bg-rose-300 align-middle"></b> nenhuma meta</span>
+                    <span><b class="inline-block w-2.5 h-2.5 rounded bg-slate-200 align-middle"></b> sem registro</span>
+                    <span><b class="inline-block w-2.5 h-2.5 rounded bg-sky-200 align-middle"></b> hoje (em andamento)</span>
+                </div>
+                <p class="mt-1 text-[10px] text-slate-400">Água: atingir a meta. Calorias: ficar entre 85% e 105% da meta.</p>`;
         }
 
         function renderWeekCompare() {
@@ -3736,6 +4227,7 @@
         function renderCharts() {
             const records = getProfileRecords();
             const prof = getActiveProfile();
+            renderGoalCalendar();
             renderWeekCompare();
             const cutoff = chartLimit > 0 ? lastNDaysKeys(chartLimit)[0] : '0000-00-00';
             const chrono = [...records].reverse().filter(r => dayKey(r.datetime) >= cutoff);
@@ -3776,7 +4268,9 @@
             const glu = chrono.filter(r => r.glucose !== null);
             drawChart(get('glucoseChart'), {
                 labels: glu.map(lbl), tipLabels: glu.map(tipL),
-                datasets: [{ label: 'Glicemia (mg/dL)', data: glu.map(r => r.glucose), color: '#7c3aed' }],
+                datasets: [['jejum', 'Em jejum', '#7c3aed'], ['pre', 'Antes de comer', '#0284c7'], ['pos', 'Após comer', '#f97316'], [null, 'Sem momento', '#94a3b8']]
+                    .map(([k, l, c]) => ({ label: l, color: c, noLine: true, data: glu.map(r => (r.glucoseContext || null) === k ? r.glucose : null) }))
+                    .filter(d => d.data.some(v => v !== null)),
                 bands: [{ from: 70, to: 99, color: 'rgba(16,185,129,0.14)' }]
             });
 
@@ -3883,8 +4377,8 @@
                         </div>
                     </div>
                     <div class="mt-2 grid grid-cols-2 gap-x-4 gap-y-2">
-                        ${item('Pressão', rec.systolic && rec.diastolic ? `${rec.systolic}/${rec.diastolic} mmHg${rec.bpm ? ` · ${rec.bpm} bpm` : ''}` : (rec.bpm ? `${rec.bpm} bpm` : ''))}
-                        ${item('Glicemia', rec.glucose ? `${rec.glucose} mg/dL` : '')}
+                        ${item('Pressão', (rec.systolic && rec.diastolic ? `${rec.systolic}/${rec.diastolic} mmHg${rec.bpm ? ` · ${rec.bpm} bpm` : ''}` : (rec.bpm ? `${rec.bpm} bpm` : '')) + (bpContext(rec) && (rec.systolic || rec.bpm) ? `<span class="block text-[11px] font-normal text-slate-500">${bpContext(rec)}</span>` : ''))}
+                        ${item('Glicemia', rec.glucose ? `${rec.glucose} mg/dL${GLU_CTX[rec.glucoseContext] ? `<span class="block text-[11px] font-normal text-slate-500">${GLU_CTX[rec.glucoseContext]}</span>` : ''}` : '')}
                         ${item('Peso', rec.weight ? `${rec.weight} kg${rec.bodyfat ? ` · ${rec.bodyfat}% gordura` : ''}` : '')}
                         ${item('Medidas', [rec.waist ? `cintura ${rec.waist} cm` : '', rec.abdomen ? `abdômen ${rec.abdomen} cm` : ''].filter(Boolean).join(' · '))}
                         ${item('Hábitos', habits === '-' ? '' : habits)}
@@ -3897,7 +4391,7 @@
                 tr.className = 'hover:bg-slate-50/80 dark:hover:bg-slate-700/30 transition';
                 tr.innerHTML = `
                     <td class="py-3 px-4 font-medium text-xs whitespace-nowrap">${dateStr}</td>
-                    <td class="py-3 px-4 text-xs whitespace-nowrap">${vitals} ${rec.bpm ? `(${rec.bpm}bpm)` : ''}${rec.glucose ? `<div class="text-slate-500">Glic: ${rec.glucose} mg/dL</div>` : ''}</td>
+                    <td class="py-3 px-4 text-xs whitespace-nowrap">${vitals} ${rec.bpm ? `(${rec.bpm}bpm)` : ''}${bpContext(rec) ? `<div class="text-slate-500">${bpContext(rec)}</div>` : ''}${rec.glucose ? `<div class="text-slate-500">Glic: ${rec.glucose} mg/dL${GLU_CTX[rec.glucoseContext] ? ` (${GLU_CTX[rec.glucoseContext]})` : ''}</div>` : ''}</td>
                     <td class="py-3 px-4 text-xs whitespace-nowrap">${weight}${rec.bodyfat ? ` · ${rec.bodyfat}%` : ''}</td>
                     <td class="py-3 px-4 text-xs">${waist}</td>
                     <td class="py-3 px-4 text-xs">${habits}</td>
@@ -3918,6 +4412,7 @@
             renderKPIs();
             renderCharts();
             renderTable();
+            renderMeds();
         }
 
         function buildMedicalReportHTML() {
@@ -4019,17 +4514,17 @@
             const prof = getActiveProfile();
             if (records.length === 0) return showToast('Sem dados para exportar.', 'error');
 
-            const headers = ['Data_Hora', 'Sistolica', 'Diastolica', 'BPM', 'Glicose', 'Peso', 'Gordura', 'Cintura', 'Abdomen', 'Agua', 'Calorias', 'Sono_h', 'Sono_qualidade', 'Atividade', 'Observacoes'];
+            const headers = ['Data_Hora', 'Sistolica', 'Diastolica', 'BPM', 'Glicose', 'Peso', 'Gordura', 'Cintura', 'Abdomen', 'Agua', 'Calorias', 'Sono_h', 'Sono_qualidade', 'Atividade', 'Observacoes', 'Glicemia_momento', 'PA_braco', 'PA_posicao'];
             const rows = records.map(r => [
                 r.datetime, r.systolic, r.diastolic, r.bpm, r.glucose, r.weight, r.bodyfat, r.waist, r.abdomen,
-                r.water, r.calories, r.sleepHours, r.sleepQuality, r.activity, r.notes
+                r.water, r.calories, r.sleepHours, r.sleepQuality, r.activity, r.notes, GLU_CTX[r.glucoseContext] || '', BP_ARM[r.bpArm] || '', BP_POS[r.bpPosition] || ''
             ].map(csvCell).join(';'));
             const blob = new Blob(['\uFEFF' + [headers.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
             downloadBlob(blob, `saude-${prof.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`);
         }
 
         function exportJSON() {
-            const payload = { app: 'VitalTrack', exportedAt: new Date().toISOString(), profiles, records: allRecords };
+            const payload = { app: 'VitalTrack', exportedAt: new Date().toISOString(), profiles, records: allRecords, meds, medLog };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             downloadBlob(blob, `vitaltrack_backup_${todayKey()}.json`);
             markBackup();
@@ -4068,6 +4563,11 @@
                         if (!profiles.some(p => p.id === activeProfileId)) {
                             activeProfileId = profiles[0].id;
                             localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId);
+                        }
+                        if (Array.isArray(parsed.meds)) {
+                            meds = parsed.meds.filter(m => m && m.id && m.name && Array.isArray(m.times));
+                            medLog = (parsed.medLog && typeof parsed.medLog === 'object' && !Array.isArray(parsed.medLog)) ? parsed.medLog : {};
+                            saveMeds();
                         }
                         saveProfiles();
                         saveRecords();
