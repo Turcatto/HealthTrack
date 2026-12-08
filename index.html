@@ -97,7 +97,7 @@
     --container-md: 28rem;
     --container-lg: 32rem;
     --container-2xl: 42rem;
-    --container-4xl: 56rem;
+    --container-3xl: 48rem;
     --container-7xl: 80rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
@@ -120,6 +120,7 @@
     --tracking-wide: 0.025em;
     --tracking-wider: 0.05em;
     --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
@@ -314,6 +315,9 @@
   .inset-x-0 {
     inset-inline: 0px;
   }
+  .-top-1 {
+    top: calc(var(--spacing) * -1);
+  }
   .top-0 {
     top: 0px;
   }
@@ -322,6 +326,9 @@
   }
   .top-2\.5 {
     top: calc(var(--spacing) * 2.5);
+  }
+  .-right-1 {
+    right: calc(var(--spacing) * -1);
   }
   .right-3 {
     right: calc(var(--spacing) * 3);
@@ -467,6 +474,12 @@
   .h-2\.5 {
     height: calc(var(--spacing) * 2.5);
   }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
@@ -506,6 +519,9 @@
   .max-h-\[92vh\] {
     max-height: 92vh;
   }
+  .max-h-\[94vh\] {
+    max-height: 94vh;
+  }
   .min-h-\[1rem\] {
     min-height: 1rem;
   }
@@ -517,6 +533,12 @@
   }
   .w-2\.5 {
     width: calc(var(--spacing) * 2.5);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
   }
   .w-5 {
     width: calc(var(--spacing) * 5);
@@ -533,6 +555,9 @@
   .w-10 {
     width: calc(var(--spacing) * 10);
   }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
   .w-16 {
     width: calc(var(--spacing) * 16);
   }
@@ -541,9 +566,6 @@
   }
   .max-w-2xl {
     max-width: var(--container-2xl);
-  }
-  .max-w-4xl {
-    max-width: var(--container-4xl);
   }
   .max-w-7xl {
     max-width: var(--container-7xl);
@@ -559,6 +581,12 @@
   }
   .min-w-\[7\.5rem\] {
     min-width: 7.5rem;
+  }
+  .min-w-\[10rem\] {
+    min-width: 10rem;
+  }
+  .min-w-\[34rem\] {
+    min-width: 34rem;
   }
   .flex-1 {
     flex: 1;
@@ -587,6 +615,9 @@
   }
   .resize-none {
     resize: none;
+  }
+  .list-disc {
+    list-style-type: disc;
   }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -651,10 +682,20 @@
   .gap-6 {
     gap: calc(var(--spacing) * 6);
   }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
   :where(.space-y-2 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
     margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
   }
   :where(.space-y-3 > :not(:last-child)) {
     --tw-space-y-reverse: 0;
@@ -757,6 +798,15 @@
   .border-amber-300 {
     border-color: var(--color-amber-300);
   }
+  .border-rose-200 {
+    border-color: var(--color-rose-200);
+  }
+  .border-sky-200 {
+    border-color: var(--color-sky-200);
+  }
+  .border-sky-300 {
+    border-color: var(--color-sky-300);
+  }
   .border-slate-100 {
     border-color: var(--color-slate-100);
   }
@@ -775,6 +825,9 @@
   .border-teal-600 {
     border-color: var(--color-teal-600);
   }
+  .border-white {
+    border-color: var(--color-white);
+  }
   .bg-amber-50 {
     background-color: var(--color-amber-50);
   }
@@ -783,6 +836,9 @@
   }
   .bg-amber-300 {
     background-color: var(--color-amber-300);
+  }
+  .bg-amber-400 {
+    background-color: var(--color-amber-400);
   }
   .bg-amber-500 {
     background-color: var(--color-amber-500);
@@ -795,6 +851,9 @@
   }
   .bg-emerald-100 {
     background-color: var(--color-emerald-100);
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
   }
   .bg-indigo-50 {
     background-color: var(--color-indigo-50);
@@ -835,6 +894,9 @@
   .bg-sky-500 {
     background-color: var(--color-sky-500);
   }
+  .bg-sky-600 {
+    background-color: var(--color-sky-600);
+  }
   .bg-slate-50 {
     background-color: var(--color-slate-50);
   }
@@ -863,6 +925,12 @@
     background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-slate-900) 60%, transparent);
+    }
+  }
+  .bg-slate-900\/70 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
     }
   }
   .bg-teal-50 {
@@ -955,6 +1023,9 @@
   .px-5 {
     padding-inline: calc(var(--spacing) * 5);
   }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
@@ -973,9 +1044,6 @@
   .py-3 {
     padding-block: calc(var(--spacing) * 3);
   }
-  .py-5 {
-    padding-block: calc(var(--spacing) * 5);
-  }
   .py-12 {
     padding-block: calc(var(--spacing) * 12);
   }
@@ -984,6 +1052,15 @@
   }
   .pt-2\.5 {
     padding-top: calc(var(--spacing) * 2.5);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pt-5 {
+    padding-top: calc(var(--spacing) * 5);
   }
   .pt-6 {
     padding-top: calc(var(--spacing) * 6);
@@ -997,11 +1074,17 @@
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
   }
-  .pb-40 {
-    padding-bottom: calc(var(--spacing) * 40);
+  .pb-6 {
+    padding-bottom: calc(var(--spacing) * 6);
+  }
+  .pb-44 {
+    padding-bottom: calc(var(--spacing) * 44);
   }
   .pl-3 {
     padding-left: calc(var(--spacing) * 3);
+  }
+  .pl-5 {
+    padding-left: calc(var(--spacing) * 5);
   }
   .pl-8 {
     padding-left: calc(var(--spacing) * 8);
@@ -1017,6 +1100,9 @@
   }
   .align-middle {
     vertical-align: middle;
+  }
+  .align-top {
+    vertical-align: top;
   }
   .font-sans {
     font-family: var(--font-sans);
@@ -1037,6 +1123,10 @@
     font-size: var(--text-sm);
     line-height: var(--tw-leading, var(--text-sm--line-height));
   }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
   .text-xs {
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
@@ -1046,6 +1136,10 @@
   }
   .text-\[11px\] {
     font-size: 11px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
   }
   .leading-tight {
     --tw-leading: var(--leading-tight);
@@ -1138,6 +1232,9 @@
   .text-sky-800 {
     color: var(--color-sky-800);
   }
+  .text-sky-900 {
+    color: var(--color-sky-900);
+  }
   .text-slate-300 {
     color: var(--color-slate-300);
   }
@@ -1177,12 +1274,24 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  .accent-teal-600 {
+    accent-color: var(--color-teal-600);
+  }
   .opacity-0 {
     opacity: 0%;
+  }
+  .opacity-50 {
+    opacity: 50%;
+  }
+  .opacity-70 {
+    opacity: 70%;
   }
   .shadow-lg {
     --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
@@ -1208,6 +1317,12 @@
     --tw-shadow-color: color-mix(in srgb, oklch(60% 0.118 184.704) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-600) 20%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .shadow-teal-900\/30 {
+    --tw-shadow-color: color-mix(in srgb, oklch(38.6% 0.063 188.416) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-teal-900) 30%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
   .shadow-teal-900\/40 {
@@ -1275,6 +1390,9 @@
     --tw-ring-color: var(--color-teal-500);
   }
   @media (hover: hover) {
+    .hover\:bg-amber-100:hover {
+      background-color: var(--color-amber-100);
+    }
     .hover\:bg-amber-700:hover {
       background-color: var(--color-amber-700);
     }
@@ -1292,6 +1410,9 @@
     }
     .hover\:bg-sky-100:hover {
       background-color: var(--color-sky-100);
+    }
+    .hover\:bg-sky-700:hover {
+      background-color: var(--color-sky-700);
     }
     .hover\:bg-slate-50\/80:hover {
       background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 80%, transparent);
@@ -1359,8 +1480,14 @@
     .sm\:order-3 {
       order: 3;
     }
+    .sm\:max-w-3xl {
+      max-width: var(--container-3xl);
+    }
     .sm\:max-w-lg {
       max-width: var(--container-lg);
+    }
+    .sm\:max-w-md {
+      max-width: var(--container-md);
     }
     .sm\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1376,6 +1503,12 @@
     }
     .sm\:p-4 {
       padding: calc(var(--spacing) * 4);
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:p-6 {
+      padding: calc(var(--spacing) * 6);
     }
     .sm\:px-6 {
       padding-inline: calc(var(--spacing) * 6);
@@ -1455,6 +1588,9 @@
     .lg\:px-8 {
       padding-inline: calc(var(--spacing) * 8);
     }
+    .lg\:pb-5 {
+      padding-bottom: calc(var(--spacing) * 5);
+    }
     .lg\:pb-28 {
       padding-bottom: calc(var(--spacing) * 28);
     }
@@ -1467,6 +1603,15 @@
   }
   .dark\:border-amber-800:where(.dark, .dark *) {
     border-color: var(--color-amber-800);
+  }
+  .dark\:border-rose-800:where(.dark, .dark *) {
+    border-color: var(--color-rose-800);
+  }
+  .dark\:border-sky-700:where(.dark, .dark *) {
+    border-color: var(--color-sky-700);
+  }
+  .dark\:border-sky-800:where(.dark, .dark *) {
+    border-color: var(--color-sky-800);
   }
   .dark\:border-slate-500:where(.dark, .dark *) {
     border-color: var(--color-slate-500);
@@ -1543,6 +1688,12 @@
       background-color: color-mix(in oklab, var(--color-rose-900) 40%, transparent);
     }
   }
+  .dark\:bg-sky-900\/20:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-900) 20%, transparent);
+    }
+  }
   .dark\:bg-sky-900\/30:where(.dark, .dark *) {
     background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1553,6 +1704,12 @@
     background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-sky-900) 40%, transparent);
+    }
+  }
+  .dark\:bg-sky-900\/50:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-900) 50%, transparent);
     }
   }
   .dark\:bg-slate-600:where(.dark, .dark *) {
@@ -1608,6 +1765,12 @@
   }
   .dark\:bg-slate-900:where(.dark, .dark *) {
     background-color: var(--color-slate-900);
+  }
+  .dark\:bg-slate-900\/40:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 40%, transparent);
+    }
   }
   .dark\:bg-slate-900\/50:where(.dark, .dark *) {
     background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 50%, transparent);
@@ -1718,12 +1881,28 @@
     --tw-ring-offset-color: var(--color-slate-900);
   }
   @media (hover: hover) {
+    .dark\:hover\:bg-amber-900\/40:where(.dark, .dark *):hover {
+      background-color: color-mix(in srgb, oklch(41.4% 0.112 45.904) 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-amber-900\/40:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-amber-900) 40%, transparent);
+      }
+    }
     .dark\:hover\:bg-indigo-900\/60:where(.dark, .dark *):hover {
       background-color: color-mix(in srgb, oklch(35.9% 0.144 278.697) 60%, transparent);
     }
     @supports (color: color-mix(in lab, red, red)) {
       .dark\:hover\:bg-indigo-900\/60:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-indigo-900) 60%, transparent);
+      }
+    }
+    .dark\:hover\:bg-sky-900\/60:where(.dark, .dark *):hover {
+      background-color: color-mix(in srgb, oklch(39.1% 0.09 240.876) 60%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-sky-900\/60:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-sky-900) 60%, transparent);
       }
     }
     .dark\:hover\:bg-slate-500:where(.dark, .dark *):hover {
@@ -1992,6 +2171,9 @@
         /* Ícones embutidos (substituem Font Awesome, que não carrega em alguns visualizadores) */
         i.fa-solid, i.fa-brands { display:inline-block; width:1em; height:1em; vertical-align:-0.125em; background-color:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
         .fa-plus { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E"); }
+        .fa-cloud { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/%3E%3C/svg%3E"); }
+        .fa-rotate { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/%3E%3Cpath d='M8 16H3v5'/%3E%3C/svg%3E"); }
+        .fa-share { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0'/%3E%3Cpath d='M3 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'/%3E%3Cpath d='M15 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0'/%3E%3Cpath d='M8.59 13.51l6.83 3.98'/%3E%3Cpath d='M15.41 6.51l-6.82 3.98'/%3E%3C/svg%3E"); }
         .fa-xmark { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E"); }
         .fa-user-plus { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M19 8v6'/%3E%3Cpath d='M22 11h-6'/%3E%3C/svg%3E"); }
         .fa-trash { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6'/%3E%3Cpath d='M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M10 11v6'/%3E%3Cpath d='M14 11v6'/%3E%3C/svg%3E"); }
@@ -2119,6 +2301,113 @@
                         <button type="button" onclick="saveMed()" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Salvar medicamento</button>
                         <button type="button" id="med-cancel-btn" onclick="resetMedForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-600 text-xs font-semibold">Cancelar</button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="sync-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4" onclick="if (event.target === this) closeSyncModal()">
+        <div class="w-full sm:max-w-md max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-300 flex items-center justify-center"><i class="fa-solid fa-cloud text-lg"></i></div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Sincronizar dispositivos</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Use os mesmos dados no celular e no computador</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSyncModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-4 text-xs text-slate-600 dark:text-slate-300">
+                <p>Seus dados são guardados numa <b>pasta oculta do seu próprio Google Drive</b>, que só este app acessa. Nada passa por servidores do VitalTrack. Em cada aparelho, entre com a mesma conta Google.</p>
+                <div class="rounded-xl bg-slate-50 dark:bg-slate-700/40 border border-slate-200 dark:border-slate-700 p-3 space-y-1">
+                    <p class="font-semibold text-slate-900 dark:text-white" id="sync-state">Sincronização desligada</p>
+                    <p id="sync-last" class="text-slate-500 dark:text-slate-400"></p>
+                    <p id="sync-error" class="hidden text-rose-600 dark:text-rose-400 font-medium"></p>
+                </div>
+                <div id="sync-cid-box" class="hidden space-y-2">
+                    <label for="sync-cid" class="block font-medium text-slate-700 dark:text-slate-300">Client ID do Google (configuração única)</label>
+                    <input type="text" id="sync-cid" placeholder="xxxxxxxx.apps.googleusercontent.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    <button type="button" onclick="saveSyncClientId()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-600 dark:hover:bg-slate-500 font-semibold">Salvar Client ID</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="sync-main-btn" onclick="syncNow(true)" class="flex-1 min-w-[10rem] py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold flex items-center justify-center gap-2"><i class="fa-solid fa-rotate"></i> <span id="sync-main-label">Conectar com Google</span></button>
+                    <button type="button" id="sync-off-btn" onclick="syncDisconnect()" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-semibold">Desconectar</button>
+                </div>
+                <ul class="list-disc pl-5 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+                    <li>Registros feitos nos dois aparelhos são combinados, sem sobrescrever nada.</li>
+                    <li>Por segurança do Google, a conexão expira em cerca de 1 hora. Depois disso, toque em “Sincronizar agora”.</li>
+                    <li>Desconectar não apaga seus dados, nem no aparelho nem no Drive.</li>
+                    <li>Para apagar os dados do Drive: conta Google &gt; Segurança &gt; Apps com acesso &gt; VitalTrack &gt; Excluir dados.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="welcome-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/70 backdrop-blur-sm sm:p-4">
+        <div class="w-full sm:max-w-md max-h-[94vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl">
+            <div class="p-6 text-center">
+                <div class="mx-auto w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-lg shadow-teal-900/30"><i class="fa-solid fa-heart-pulse text-2xl"></i></div>
+                <h2 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">Bem-vindo ao VitalTrack</h2>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Seu diário de saúde, simples e privado.</p>
+            </div>
+            <div class="px-6 space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                <div class="flex gap-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 p-3">
+                    <i class="fa-solid fa-mobile-screen-button text-teal-600 text-lg shrink-0"></i>
+                    <p><b class="text-slate-900 dark:text-white">Seus dados ficam só neste aparelho.</b> Não há conta nem servidor. Se limpar o navegador ou trocar de celular, os dados se perdem, então use o <b>Backup JSON</b> de vez em quando.</p>
+                </div>
+                <div class="flex gap-3 rounded-xl bg-slate-50 dark:bg-slate-700/40 p-3">
+                    <i class="fa-solid fa-chart-line text-teal-600 text-lg shrink-0"></i>
+                    <p><b class="text-slate-900 dark:text-white">Acompanhe o que importa:</b> pressão, peso, glicemia, água, calorias, sono e medicamentos, com gráficos, metas e relatório para levar à consulta.</p>
+                </div>
+                <div class="flex gap-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-3 text-amber-900 dark:text-amber-200">
+                    <i class="fa-solid fa-heart text-lg shrink-0"></i>
+                    <p><b>Informativo, não é diagnóstico.</b> As classificações (IMC, pressão, etc.) são referências gerais e não substituem avaliação médica. Em caso de emergência, procure atendimento (SAMU: 192).</p>
+                </div>
+            </div>
+            <div id="wl-setup" class="hidden px-6 pt-4">
+                <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-2">Configure seu perfil <span class="font-normal text-slate-500">(opcional, dá para fazer depois)</span></p>
+                <div class="space-y-2.5">
+                    <input type="text" id="wl-name" maxlength="40" placeholder="Seu nome" aria-label="Seu nome" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <input type="number" id="wl-height" inputmode="numeric" min="50" max="250" placeholder="Altura (cm)" aria-label="Altura em centímetros" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                        <input type="number" id="wl-weight" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Peso atual (kg)" aria-label="Peso atual em quilos" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    </div>
+                </div>
+            </div>
+            <div class="p-6">
+                <button type="button" id="wl-start-btn" onclick="closeWelcome()" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Começar</button>
+                <p class="mt-2 text-center text-[11px] text-slate-400">Ao continuar, você confirma que entendeu os avisos acima.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="meals-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4" onclick="if (event.target === this) closeMealsModal()">
+        <div class="w-full sm:max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-t-2xl sm:rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xl">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white">Atalhos de calorias</h3>
+                    <p id="meals-modal-profile" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <button type="button" onclick="closeMealsModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-5 space-y-5">
+                <div id="meals-manage-list" class="space-y-2"></div>
+                <div class="rounded-2xl bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
+                    <p id="meal-form-title" class="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">Novo atalho</p>
+                    <div>
+                        <label for="meal-name" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nome *</label>
+                        <input type="text" id="meal-name" maxlength="40" placeholder="Ex: Café da manhã" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="meal-kcal" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Calorias (kcal) *</label>
+                        <input type="number" id="meal-kcal" inputmode="numeric" min="1" max="5000" placeholder="Ex: 350" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="saveMealPreset()" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Salvar atalho</button>
+                        <button type="button" id="meal-cancel-btn" onclick="resetMealForm()" class="hidden px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-600 text-xs font-semibold">Cancelar</button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Ao tocar num atalho, o app registra as calorias na hora, com o nome da refeição nas observações. Dá para desfazer em seguida.</p>
                 </div>
             </div>
         </div>
@@ -2262,29 +2551,93 @@
     </div>
 
     <!-- Modal de Pré-visualização de Relatório Médico -->
-    <div id="report-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl max-w-4xl w-full border border-slate-200 dark:border-slate-700 overflow-hidden my-8">
-            <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/80">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+    <div id="report-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm sm:p-4" onclick="if (event.target === this) closeReportModal()">
+        <div class="bg-white dark:bg-slate-800 sm:rounded-2xl rounded-t-2xl shadow-xl w-full sm:max-w-3xl max-h-[94vh] flex flex-col border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/80">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                         <i class="fa-solid fa-file-medical text-lg"></i>
                     </div>
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Relatório Executivo para Consulta Médica</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">Resumo baseado nos filtros atuais da tabela de histórico</p>
+                    <div class="min-w-0">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Relatório e exportação</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Escolha o que vai aparecer antes de baixar</p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="triggerPrintReport()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-2">
-                        <i class="fa-solid fa-print"></i> Imprimir / Salvar PDF
-                    </button>
-                    <button type="button" onclick="closeReportModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
+                <button type="button" onclick="closeReportModal()" aria-label="Fechar" class="w-9 h-9 shrink-0 rounded-xl text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto">
+                <div class="p-4 sm:p-5 space-y-4 bg-slate-50 dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-700">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="rp-period" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Período</label>
+                            <select id="rp-period" onchange="onReportOptsChange()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                                <option value="all">Todo o histórico</option>
+                                <option value="7">Últimos 7 dias</option>
+                                <option value="30">Últimos 30 dias</option>
+                                <option value="90">Últimos 90 dias</option>
+                                <option value="month">Mês atual</option>
+                                <option value="custom">Personalizado…</option>
+                            </select>
+                            <div id="rp-custom" class="hidden grid grid-cols-2 gap-2 mt-2">
+                                <input type="date" id="rp-from" aria-label="De" onchange="onReportOptsChange()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                                <input type="date" id="rp-to" aria-label="Até" onchange="onReportOptsChange()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="rp-order" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Ordem dos registros</label>
+                            <select id="rp-order" onchange="onReportOptsChange()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none">
+                                <option value="desc">Mais recentes primeiro</option>
+                                <option value="asc">Mais antigos primeiro</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">O que incluir</p>
+                            <span class="text-[11px] text-slate-500">
+                                <button type="button" onclick="setReportFields(true)" class="font-semibold text-teal-700 dark:text-teal-400 underline">Todos</button> ·
+                                <button type="button" onclick="setReportFields(false)" class="font-semibold text-teal-700 dark:text-teal-400 underline">Nenhum</button>
+                            </span>
+                        </div>
+                        <div id="rp-fields" class="space-y-2"></div>
+                        <label class="flex items-center gap-2 mt-3 text-xs text-slate-700 dark:text-slate-300">
+                            <input type="checkbox" id="rp-ctx" onchange="onReportOptsChange()" class="accent-teal-600 w-4 h-4">
+                            Mostrar contexto das medições (braço, posição, momento da glicemia)
+                        </label>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">Seções do relatório</p>
+                        <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-700 dark:text-slate-300">
+                            <label class="flex items-center gap-2"><input type="checkbox" id="rp-sec-summary" onchange="onReportOptsChange()" class="accent-teal-600 w-4 h-4"> Resumo (média, mín. e máx.)</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="rp-sec-table" onchange="onReportOptsChange()" class="accent-teal-600 w-4 h-4"> Tabela de registros</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="rp-sec-meds" onchange="onReportOptsChange()" class="accent-teal-600 w-4 h-4"> Medicamentos</label>
+                        </div>
+                        <label class="flex items-center gap-2 mt-2 text-xs text-slate-700 dark:text-slate-300">
+                            <input type="checkbox" id="rp-only" onchange="onReportOptsChange()" class="accent-teal-600 w-4 h-4">
+                            Ocultar registros sem nenhum dos campos escolhidos
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="rp-note" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Anotação para o médico (opcional)</label>
+                        <textarea id="rp-note" rows="2" maxlength="500" oninput="onReportOptsChange()" placeholder="Ex: Motivo da consulta, sintomas, dúvidas…" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-2 text-sm focus:border-teal-500 outline-none"></textarea>
+                    </div>
+                    <p id="rp-count" class="text-xs font-semibold text-teal-700 dark:text-teal-400"></p>
+                </div>
+
+                <div class="p-4 sm:p-6 bg-white text-slate-900">
+                    <p class="text-[11px] uppercase tracking-wide font-bold text-slate-400 mb-3">Pré-visualização</p>
+                    <div class="overflow-x-auto"><div id="report-modal-body" class="min-w-[34rem]"></div></div>
                 </div>
             </div>
-            <div id="report-modal-body" class="p-6 max-h-[75vh] overflow-y-auto bg-white text-slate-900">
-                <!-- Preenchido via JS -->
+
+            <div class="p-3 sm:p-4 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex flex-wrap items-center justify-end gap-2">
+                <button type="button" onclick="shareReport()" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300 text-xs font-semibold flex items-center gap-2"><i class="fa-solid fa-share"></i> Compartilhar</button>
+                <button type="button" onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2"><i class="fa-solid fa-file-csv"></i> Baixar CSV</button>
+                <button type="button" onclick="triggerPrintReport()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm flex items-center gap-2"><i class="fa-solid fa-print"></i> Imprimir / Salvar PDF</button>
             </div>
         </div>
     </div>
@@ -2351,6 +2704,12 @@
                     <i class="fa-solid fa-download"></i>
                     <span>Instalar</span>
                 </button>
+                <button type="button" id="sync-btn" onclick="openSyncModal()" title="Sincronizar entre dispositivos" aria-label="Sincronizar entre dispositivos"
+                    class="relative px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:hover:bg-sky-900/60 dark:text-sky-300 transition flex items-center gap-1.5 text-xs font-semibold">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span class="hidden md:inline">Sincronizar</span>
+                    <span id="sync-dot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-slate-800"></span>
+                </button>
                 <button type="button" onclick="openReportModal()" title="Relatório Médico"
                     class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/60 dark:text-indigo-300 transition flex items-center gap-1.5 text-xs font-semibold">
                     <i class="fa-solid fa-file-medical"></i>
@@ -2365,13 +2724,20 @@
     </header>
 
     <!-- Conteúdo Principal -->
-    <main class="no-print flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-40 lg:pb-28 space-y-6">
+    <main class="no-print flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6 lg:pb-28 space-y-6">
+
+        <!-- Aviso de sincronização -->
+        <div id="sync-banner" class="hidden flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-sky-300 bg-sky-50 text-sky-900 dark:bg-sky-900/20 dark:border-sky-700 dark:text-sky-200 text-xs">
+            <span class="flex items-center gap-2"><i class="fa-solid fa-cloud"></i><span>Toque para sincronizar seus dados com o Google Drive.</span></span>
+            <button type="button" onclick="syncNow(true)" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold">Sincronizar agora</button>
+        </div>
 
         <!-- Lembrete de backup -->
         <div id="backup-banner" class="hidden flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-900/20 dark:border-amber-700 dark:text-amber-200 text-xs">
             <span class="flex items-center gap-2"><i class="fa-solid fa-download"></i><span id="backup-banner-text"></span></span>
             <span class="flex items-center gap-2">
                 <button type="button" onclick="exportJSON()" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold">Fazer backup agora</button>
+                <button type="button" data-share onclick="shareBackup()" class="hidden px-3 py-1.5 rounded-lg bg-white/70 dark:bg-slate-800 font-semibold">Enviar backup</button>
                 <button type="button" onclick="snoozeBackup()" class="px-3 py-1.5 rounded-lg bg-white/70 dark:bg-slate-800 font-semibold">Lembrar em 3 dias</button>
             </span>
         </div>
@@ -2453,6 +2819,7 @@
                             Aguardando dados
                         </span>
                     </div>
+                    <div id="bp-alert" class="hidden mt-3 rounded-xl p-3 text-xs leading-relaxed" role="alert"></div>
                 </div>
 
                 <!-- KPI 3: Média Calorias e Água (7 dias) + Metas -->
@@ -2496,6 +2863,10 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div id="meal-presets-box" class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+                        <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Atalhos de calorias</p>
+                        <div id="meal-presets" class="flex flex-wrap gap-1.5"></div>
                     </div>
                 </div>
 
@@ -2833,11 +3204,14 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="exportCSV()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-csv"></i> CSV
+                    <button onclick="openReportModal()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-file-csv"></i> Relatório / CSV
                     </button>
                     <button onclick="exportJSON()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-download"></i> Backup JSON
+                    </button>
+                    <button data-share onclick="shareBackup()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-sky-50 hover:bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300 transition items-center gap-1.5">
+                        <i class="fa-solid fa-share"></i> Enviar backup
                     </button>
                     <label class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-upload"></i> Restaurar
@@ -2849,18 +3223,26 @@
                 </div>
             </div>
 
+            <div id="history-chips" class="px-5 pt-3 flex flex-wrap gap-2 bg-slate-50/70 dark:bg-slate-800/40">
+                <button type="button" id="hc-all" onclick="setHistoryCat('all')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition">Tudo</button>
+                <button type="button" id="hc-vitals" onclick="setHistoryCat('vitals')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition">Sinais vitais</button>
+                <button type="button" id="hc-body" onclick="setHistoryCat('body')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition">Corpo</button>
+                <button type="button" id="hc-habits" onclick="setHistoryCat('habits')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition">Hábitos</button>
+                <button type="button" id="hc-month" onclick="toggleHistoryMonth()" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition">Este mês</button>
+            </div>
+
             <!-- Filtros da Tabela -->
             <div class="px-5 py-3 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-700 flex flex-col md:flex-row gap-3 justify-between">
                 <div class="relative flex-grow max-w-md">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-xs text-slate-400"></i>
-                    <input type="text" id="history-search" oninput="renderTable()" placeholder="Buscar por atividade ou observação..."
+                    <input type="text" id="history-search" oninput="resetHistoryLimit()" placeholder="Buscar por atividade ou observação..."
                         class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-xs focus:border-teal-500 outline-none">
                 </div>
                 <div class="flex items-center gap-2">
-                    <select id="history-month-filter" onchange="renderTable()" aria-label="Filtrar por Mês" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1.5 text-xs outline-none">
+                    <select id="history-month-filter" onchange="resetHistoryLimit()" aria-label="Filtrar por Mês" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1.5 text-xs outline-none">
                         <option value="all">Todos os meses</option>
                     </select>
-                    <select id="history-category-filter" onchange="renderTable()" aria-label="Filtrar por Categoria" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1.5 text-xs outline-none">
+                    <select id="history-category-filter" onchange="resetHistoryLimit()" aria-label="Filtrar por Categoria" class="rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1.5 text-xs outline-none">
                         <option value="all">Todas as categorias</option>
                         <option value="vitals">Com Pressão / Vitais</option>
                         <option value="body">Com Medidas Corporais</option>
@@ -2890,6 +3272,10 @@
                 </table>
             </div>
 
+            <div id="history-more" class="hidden p-4 text-center border-t border-slate-200 dark:border-slate-700">
+                <button type="button" onclick="showMoreHistory()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200"></button>
+            </div>
+
             <div id="empty-state" class="hidden py-12 px-4 text-center">
                 <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-700/50 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
                     <i class="fa-solid fa-clipboard-list"></i>
@@ -2903,9 +3289,10 @@
 
     </main>
 
-    <footer class="no-print border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    <footer class="no-print border-t border-slate-200 dark:border-slate-800 pt-5 pb-44 lg:pb-5 text-center text-xs text-slate-500 dark:text-slate-400">
         <p>VitalTrack • Seus dados são salvos exclusivamente no seu dispositivo (localStorage). Funciona offline.</p>
         <p id="storage-status" class="mt-1"></p>
+        <p class="mt-1">Informativo: não substitui avaliação médica. <button type="button" onclick="openWelcome(true)" class="underline font-semibold">Sobre este app</button></p>
     </footer>
 
     <!-- JAVASCRIPT PRINCIPAL ROBUSTO -->
@@ -2928,12 +3315,19 @@
             setCurrentDateTime();
             loadProfilesAndRecords();
             loadMeds();
+            loadMeals();
             setupFormListener();
             setupProfileFormListener();
             setupModalListeners();
             renderAll();
             showView('resumo');
             scheduleMidnightRefresh();
+            if (/[?&]sync=1/.test(location.search)) localStorage.setItem('vitaltrack_sync_dev', '1');
+            if (navigator.share) document.querySelectorAll('[data-share]').forEach(e => { e.classList.remove('hidden'); e.classList.add('inline-flex'); });
+            syncHistoryChips();
+            renderSyncUI();
+            if (!localStorage.getItem(WELCOME_KEY)) openWelcome(false);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden && syncEnabled() && syncTokenValid() && Date.now() - readNum(SYNC_LAST_KEY) > 60000) syncNow(false); });
             setInterval(renderMeds, 60000);
             renderBackupBanner();
             initStorage();
@@ -3002,8 +3396,266 @@
             return n;
         }
 
+        /* ---------- Sincronização (Google Drive, pasta oculta do app) ---------- */
+        const GOOGLE_CLIENT_ID = '';
+        const SYNC_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
+        const SYNC_FILE = 'vitaltrack-sync.json';
+        const SYNC_META_KEY = 'vitaltrack_syncmeta_v1';
+        const SYNC_ON_KEY = 'vitaltrack_sync_on_v1';
+        const SYNC_LAST_KEY = 'vitaltrack_sync_last_v1';
+        const SYNC_CID_KEY = 'vitaltrack_sync_cid_v1';
+        const emptySyncMeta = () => ({ records: {}, profiles: {}, meds: {}, medLog: {}, tombs: {} });
+        let syncMeta = (() => {
+            try { const m = JSON.parse(localStorage.getItem(SYNC_META_KEY) || 'null'); if (m && typeof m === 'object') return { ...emptySyncMeta(), ...m }; } catch (e) {}
+            return emptySyncMeta();
+        })();
+        let gToken = null, gTokenExp = 0, gClient = null, gWait = null, syncBusy = false, syncTimer = null, syncError = '';
+
+        function saveSyncMeta() { try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (e) {} }
+        function canon(o) {
+            if (Array.isArray(o)) return '[' + o.map(canon).join(',') + ']';
+            if (o && typeof o === 'object') return '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + canon(o[k])).join(',') + '}';
+            return JSON.stringify(o);
+        }
+        function hashStr(s) { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36) + s.length.toString(36); }
+        function syncClientId() { return GOOGLE_CLIENT_ID || localStorage.getItem(SYNC_CID_KEY) || ''; }
+        function syncEnabled() { return localStorage.getItem(SYNC_ON_KEY) === '1'; }
+        function syncTokenValid() { return !!gToken && Date.now() < gTokenExp - 60000; }
+        function syncList(col) { return col === 'records' ? allRecords : col === 'profiles' ? profiles : meds; }
+
+        // Registra, a cada salvamento, o que mudou (data da edição) e o que foi excluído.
+        function syncTouch(col) {
+            const now = Date.now(), meta = syncMeta[col], seen = new Set();
+            let changed = false;
+            syncList(col).forEach(it => {
+                if (!it || !it.id) return;
+                seen.add(it.id);
+                const hs = hashStr(canon(it));
+                if (!meta[it.id] || meta[it.id].h !== hs) { meta[it.id] = { h: hs, at: now }; delete syncMeta.tombs[col + ':' + it.id]; changed = true; }
+            });
+            Object.keys(meta).forEach(id => { if (!seen.has(id)) { syncMeta.tombs[col + ':' + id] = now; delete meta[id]; changed = true; } });
+            if (changed) { saveSyncMeta(); syncScheduleAuto(); }
+            return changed;
+        }
+
+        function syncTouchMedLog() {
+            const now = Date.now(), m = syncMeta.medLog, limit = dateKey(new Date(Date.now() - 120 * 864e5));
+            let changed = false;
+            Object.keys(medLog).forEach(k => { if (!m[k] || !m[k].on || m[k].v !== medLog[k]) { m[k] = { on: true, v: medLog[k], at: now }; changed = true; } });
+            Object.keys(m).forEach(k => {
+                const d = k.split('|')[1];
+                if (d && d < limit) { delete m[k]; return; }
+                if (m[k].on && !(k in medLog)) { m[k] = { on: false, at: now }; changed = true; }
+            });
+            if (changed) { saveSyncMeta(); syncScheduleAuto(); }
+            return changed;
+        }
+
+        function buildSyncPayload() {
+            const attach = (col, list) => list.map(it => ({ ...it, _at: (syncMeta[col][it.id] || {}).at || 0 }));
+            const yearAgo = Date.now() - 365 * 864e5;
+            Object.keys(syncMeta.tombs).forEach(k => { if (syncMeta.tombs[k] < yearAgo) delete syncMeta.tombs[k]; });
+            return { v: 1, updatedAt: Date.now(), profiles: attach('profiles', profiles), records: attach('records', allRecords), meds: attach('meds', meds), medLog: syncMeta.medLog, tombs: syncMeta.tombs };
+        }
+        const stripPayload = p => canon({ profiles: p.profiles || [], records: p.records || [], meds: p.meds || [], medLog: p.medLog || {}, tombs: p.tombs || {} });
+
+        function mergeRemote(remote) {
+            const tombs = { ...syncMeta.tombs };
+            Object.entries(remote.tombs || {}).forEach(([k, v]) => { if (!(k in tombs) || tombs[k] < v) tombs[k] = v; });
+            const out = {}, metas = {};
+            ['profiles', 'records', 'meds'].forEach(col => {
+                const L = new Map(syncList(col).map(it => [it.id, it]));
+                const R = new Map((remote[col] || []).filter(it => it && it.id).map(it => [it.id, it]));
+                const list = [], meta = {};
+                new Set([...L.keys(), ...R.keys()]).forEach(id => {
+                    const l = L.get(id), r = R.get(id);
+                    const lat = l ? ((syncMeta[col][id] || {}).at || 0) : -1, rat = r ? (r._at || 0) : -1;
+                    const tomb = tombs[col + ':' + id];
+                    if (tomb !== undefined && tomb >= Math.max(lat, rat)) return;
+                    if (l && lat >= rat) { list.push(l); meta[id] = syncMeta[col][id] || { h: hashStr(canon(l)), at: 0 }; }
+                    else { const { _at, ...item } = r; list.push(item); meta[id] = { h: hashStr(canon(item)), at: rat }; }
+                });
+                out[col] = list; metas[col] = meta;
+            });
+            const mm = { ...syncMeta.medLog };
+            Object.entries(remote.medLog || {}).forEach(([k, v]) => { if (v && (!mm[k] || mm[k].at < v.at)) mm[k] = v; });
+            const log = {};
+            Object.entries(mm).forEach(([k, v]) => { if (v.on) log[k] = v.v; });
+            return { out, metas, tombs, mm, log };
+        }
+
+        function applyMerge(m) {
+            if (!m.out.profiles.length) return;
+            profiles = m.out.profiles;
+            allRecords = m.out.records.map(r => normalizeRecord(r, profiles[0].id)).filter(Boolean);
+            meds = m.out.meds;
+            medLog = m.log;
+            syncMeta = { records: m.metas.records, profiles: m.metas.profiles, meds: m.metas.meds, medLog: m.mm, tombs: m.tombs };
+            const keep = JSON.stringify(allRecords);
+            saveSyncMeta();
+            saveProfiles(); saveRecords(); saveMeds();
+            if (!profiles.some(p => p.id === activeProfileId)) {
+                activeProfileId = profiles[0].id;
+                try { localStorage.setItem(ACTIVE_PROFILE_KEY, activeProfileId); } catch (e) {}
+            }
+        }
+
+        function isPristineLocal() {
+            if (localStorage.getItem(SYNC_LAST_KEY)) return false;
+            if (profiles.length !== 1 || allRecords.length || meds.length || Object.keys(medLog).length) return false;
+            const p = profiles[0];
+            return p.name === 'Meu Perfil' && !p.height && !p.birthdate && Object.keys(p).filter(k => k.startsWith('target')).every(k => !p[k]);
+        }
+
+        /* --- Google Identity Services (carregado só quando necessário) --- */
+        function loadGIS() {
+            return new Promise((resolve, reject) => {
+                if (window.google && google.accounts && google.accounts.oauth2) return resolve();
+                const s = document.createElement('script');
+                s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+                s.onload = () => resolve(); s.onerror = () => reject(new Error('Sem conexão com o Google.'));
+                document.head.appendChild(s);
+            });
+        }
+
+        async function getSyncToken() {
+            if (syncTokenValid()) return gToken;
+            await loadGIS();
+            return new Promise((resolve, reject) => {
+                gWait = { resolve, reject };
+                if (!gClient) {
+                    gClient = google.accounts.oauth2.initTokenClient({
+                        client_id: syncClientId(), scope: SYNC_SCOPE,
+                        callback: r => {
+                            const w = gWait; gWait = null; if (!w) return;
+                            if (r.error) w.reject(new Error('Login cancelado ou negado.'));
+                            else { gToken = r.access_token; gTokenExp = Date.now() + (+r.expires_in || 3600) * 1000; w.resolve(gToken); }
+                        },
+                        error_callback: e => { const w = gWait; gWait = null; if (w) w.reject(new Error(e && e.type === 'popup_closed' ? 'Login cancelado.' : 'Não foi possível abrir o login do Google (verifique se o navegador bloqueou a janela).')); }
+                    });
+                }
+                gClient.requestAccessToken({ prompt: syncEnabled() ? '' : 'consent' });
+            });
+        }
+
+        async function driveFetch(url, opts = {}) {
+            const token = await getSyncToken();
+            const r = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: 'Bearer ' + token } });
+            if (r.status === 401 || r.status === 403) { gToken = null; const e = new Error('Permissão negada pelo Google. Toque em “Sincronizar agora” para reconectar.'); e.auth = true; throw e; }
+            if (!r.ok) throw new Error('Erro do Google Drive (' + r.status + ').');
+            return r;
+        }
+        async function findSyncFile() {
+            const q = encodeURIComponent(`name='${SYNC_FILE}'`);
+            const r = await driveFetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name)&pageSize=10`);
+            return ((await r.json()).files || [])[0] || null;
+        }
+        async function downloadRemote(id) { return (await driveFetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`)).json(); }
+        async function uploadRemote(id, payload) {
+            const body = JSON.stringify(payload);
+            if (id) return driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body });
+            const b = 'vitaltrack' + Date.now();
+            const multipart = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name: SYNC_FILE, parents: ['appDataFolder'] })}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${b}--`;
+            return driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: multipart });
+        }
+
+        async function syncNow(interactive) {
+            if (syncBusy) return;
+            if (!syncClientId()) { openSyncModal(); return; }
+            syncBusy = true; syncError = ''; renderSyncUI();
+            try {
+                await getSyncToken();
+                syncTouch('profiles'); syncTouch('records'); syncTouch('meds'); syncTouchMedLog();
+                const file = await findSyncFile();
+                const remote = file ? await downloadRemote(file.id) : null;
+                if (remote && remote.v === 1) {
+                    if (isPristineLocal() && (remote.profiles || []).length) { profiles = []; allRecords = []; meds = []; medLog = {}; syncMeta = emptySyncMeta(); }
+                    applyMerge(mergeRemote(remote));
+                }
+                const payload = buildSyncPayload();
+                if (!remote || stripPayload(remote) !== stripPayload(payload)) await uploadRemote(file ? file.id : null, payload);
+                localStorage.setItem(SYNC_ON_KEY, '1');
+                localStorage.setItem(SYNC_LAST_KEY, String(Date.now()));
+                renderAll();
+                if (interactive) showToast('Dados sincronizados.');
+            } catch (e) {
+                syncError = e && e.message ? e.message : 'Falha na sincronização.';
+                if (interactive) showToast(syncError, 'error');
+            } finally {
+                syncBusy = false; renderSyncUI();
+            }
+        }
+
+        function syncScheduleAuto() {
+            if (!syncEnabled() || !syncTokenValid()) { renderSyncUI(); return; }
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => syncNow(false), 2500);
+        }
+
+        function syncDisconnect() {
+            try { if (gToken && window.google && google.accounts) google.accounts.oauth2.revoke(gToken, () => {}); } catch (e) {}
+            gToken = null; gTokenExp = 0; gClient = null;
+            localStorage.removeItem(SYNC_ON_KEY);
+            syncError = '';
+            renderSyncUI();
+            showToast('Sincronização desconectada. Seus dados continuam aqui e no Drive.', 'info');
+        }
+
+        function saveSyncClientId() {
+            const v = document.getElementById('sync-cid').value.trim();
+            if (v && !/\.apps\.googleusercontent\.com$/.test(v)) return showToast('O Client ID deve terminar em .apps.googleusercontent.com', 'error');
+            if (v) localStorage.setItem(SYNC_CID_KEY, v); else localStorage.removeItem(SYNC_CID_KEY);
+            gClient = null;
+            renderSyncUI();
+            showToast('Client ID salvo.');
+        }
+
+        function renderSyncUI() {
+            const on = syncEnabled(), valid = syncTokenValid(), hasCid = !!syncClientId();
+            const syncBtn = document.getElementById('sync-btn');
+            if (syncBtn) syncBtn.style.display = (hasCid || on || localStorage.getItem('vitaltrack_sync_dev') === '1') ? '' : 'none';
+            const dot = document.getElementById('sync-dot');
+            if (dot) {
+                dot.classList.toggle('hidden', !on);
+                dot.classList.toggle('bg-emerald-500', on && valid && !syncError);
+                dot.classList.toggle('bg-amber-400', on && (!valid || !!syncError));
+            }
+            const banner = document.getElementById('sync-banner');
+            if (banner) { const show = on && !valid && !syncBusy; banner.classList.toggle('hidden', !show); banner.classList.toggle('flex', show); }
+            const st = document.getElementById('sync-state');
+            if (!st) return;
+            const last = readNum(SYNC_LAST_KEY);
+            st.textContent = syncBusy ? 'Sincronizando…' : !hasCid ? 'Configuração pendente' : on ? (valid ? 'Conectado ao Google Drive' : 'Conexão expirada — toque em sincronizar') : 'Sincronização desligada';
+            document.getElementById('sync-last').textContent = last ? 'Última sincronização: ' + new Date(last).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+            const er = document.getElementById('sync-error');
+            er.textContent = syncError; er.classList.toggle('hidden', !syncError);
+            document.getElementById('sync-cid-box').classList.toggle('hidden', !!GOOGLE_CLIENT_ID);
+            document.getElementById('sync-main-label').textContent = on ? 'Sincronizar agora' : 'Conectar com Google';
+            document.getElementById('sync-main-btn').disabled = syncBusy || !hasCid;
+            document.getElementById('sync-main-btn').classList.toggle('opacity-50', syncBusy || !hasCid);
+            document.getElementById('sync-off-btn').classList.toggle('hidden', !on);
+            const foot = document.getElementById('storage-status');
+            if (foot && on) foot.dataset.sync = last ? 'sync' : '';
+        }
+
+        function openSyncModal() {
+            document.getElementById('sync-cid').value = localStorage.getItem(SYNC_CID_KEY) || '';
+            renderSyncUI();
+            const m = document.getElementById('sync-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+            if (syncClientId()) loadGIS().catch(() => {});
+        }
+
+        function closeSyncModal() {
+            const m = document.getElementById('sync-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
         function saveProfiles() {
             localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+            syncTouch('profiles');
         }
 
         function saveRecords() {
@@ -3013,6 +3665,7 @@
             } catch (e) {
                 showToast('Não foi possível salvar (armazenamento cheio ou bloqueado). Faça um backup!', 'error');
             }
+            syncTouch('records');
             renderBackupBanner();
         }
 
@@ -3351,6 +4004,7 @@
             const cb = document.getElementById('modal-confirm');
             cb.textContent = opts.label || 'Confirmar';
             cb.className = 'px-4 py-2 rounded-xl text-white text-xs font-semibold transition ' + (opts.tone === 'teal' ? 'bg-teal-600 hover:bg-teal-700' : 'bg-rose-600 hover:bg-rose-700');
+            document.getElementById('modal-cancel').classList.toggle('hidden', !!opts.hideCancel);
             pendingModalAction = callback;
             const modal = document.getElementById('confirm-modal');
             modal.classList.remove('hidden');
@@ -3451,6 +4105,9 @@
                     saveRecords();
                     closeEntryModal();
                     renderAll();
+                    if (entryData.systolic !== null && entryData.diastolic !== null && (entryData.systolic >= 180 || entryData.diastolic >= 120)) {
+                        openConfirmModal(`Pressão muito alta (${entryData.systolic}/${entryData.diastolic})`, BP_CRISIS_TEXT + '\n\nAviso informativo, não é diagnóstico.', () => {}, { label: 'Entendi', tone: 'teal', hideCancel: true });
+                    }
                 };
 
                 const warns = checkEntry(entryData);
@@ -3586,6 +4243,209 @@
         const BP_POS = { sentado: 'sentado', em_pe: 'em pé', deitado: 'deitado' };
         function bpContext(r) { return [BP_ARM[r.bpArm], BP_POS[r.bpPosition]].filter(Boolean).join(' · '); }
 
+        /* ---------- Atalhos de calorias ---------- */
+        const MEALS_KEY = 'vitaltrack_meals_v1';
+        let mealPresets = [];
+        let mealEditingId = null;
+
+        function loadMeals() {
+            try { mealPresets = JSON.parse(localStorage.getItem(MEALS_KEY) || '[]'); } catch (e) { mealPresets = []; }
+            if (!Array.isArray(mealPresets)) mealPresets = [];
+            mealPresets = mealPresets.filter(m => m && m.id && m.name && m.kcal > 0);
+        }
+        function saveMeals() {
+            try { localStorage.setItem(MEALS_KEY, JSON.stringify(mealPresets)); } catch (e) { showToast('Não foi possível salvar os atalhos.', 'error'); }
+        }
+        function profileMealPresets() { return mealPresets.filter(m => m.profileId === activeProfileId); }
+
+        function renderMealPresets() {
+            const el = document.getElementById('meal-presets');
+            if (!el) return;
+            const list = profileMealPresets();
+            el.innerHTML = list.map(m => `<button type="button" onclick="addMealPreset('${esc(m.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 dark:bg-amber-900/20 dark:hover:bg-amber-900/40 text-amber-800 dark:text-amber-200 text-[11px] font-semibold text-left"><span>${esc(m.name)}</span> <span class="font-normal opacity-70">${Math.round(m.kcal)} kcal</span></button>`).join('')
+                + `<button type="button" onclick="openMealsModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-[11px] font-semibold">${list.length ? 'Gerenciar' : '+ Criar atalho'}</button>`;
+        }
+
+        function addMealPreset(id) {
+            const m = mealPresets.find(x => x.id === id);
+            if (!m) return;
+            const now = new Date();
+            const rec = normalizeRecord({ datetime: `${dateKey(now)}T${pad2(now.getHours())}:${pad2(now.getMinutes())}`, calories: m.kcal, notes: m.name, profileId: activeProfileId }, activeProfileId);
+            allRecords.push(rec);
+            saveRecords();
+            renderAll();
+            showToast(`${m.name}: +${Math.round(m.kcal)} kcal`, 'success', {
+                label: 'Desfazer',
+                fn: () => { allRecords = allRecords.filter(r => r.id !== rec.id); saveRecords(); renderAll(); }
+            });
+        }
+
+        function openMealsModal() {
+            document.getElementById('meals-modal-profile').textContent = getActiveProfile().name;
+            resetMealForm();
+            const m = document.getElementById('meals-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeMealsModal() {
+            const m = document.getElementById('meals-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            renderMealPresets();
+        }
+        function renderMealsManage() {
+            const list = profileMealPresets();
+            document.getElementById('meals-manage-list').innerHTML = list.length ? list.map(m => `
+                <div class="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2">
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">${esc(m.name)}</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">${Math.round(m.kcal)} kcal</p>
+                    </div>
+                    <button type="button" onclick="editMealPreset('${esc(m.id)}')" aria-label="Editar" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
+                    <button type="button" onclick="deleteMealPreset('${esc(m.id)}')" aria-label="Excluir" class="w-9 h-9 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('') : '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum atalho ainda. Exemplo: “Café da manhã, 350 kcal”.</p>';
+        }
+        function resetMealForm() {
+            mealEditingId = null;
+            document.getElementById('meal-name').value = ''; document.getElementById('meal-kcal').value = '';
+            document.getElementById('meal-form-title').textContent = 'Novo atalho';
+            document.getElementById('meal-cancel-btn').classList.add('hidden');
+            renderMealsManage();
+        }
+        function saveMealPreset() {
+            const name = document.getElementById('meal-name').value.trim();
+            const kcal = parseFloat(document.getElementById('meal-kcal').value);
+            if (!name) return showToast('Informe o nome do atalho.', 'error');
+            if (!(kcal >= 1 && kcal <= 5000)) return showToast('Informe calorias entre 1 e 5000.', 'error');
+            if (mealEditingId) {
+                const m = mealPresets.find(x => x.id === mealEditingId);
+                if (m) { m.name = name; m.kcal = kcal; }
+            } else {
+                mealPresets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2), profileId: activeProfileId, name, kcal });
+            }
+            saveMeals();
+            showToast('Atalho salvo.');
+            resetMealForm(); renderMealPresets();
+        }
+        function editMealPreset(id) {
+            const m = mealPresets.find(x => x.id === id);
+            if (!m) return;
+            mealEditingId = id;
+            document.getElementById('meal-name').value = m.name; document.getElementById('meal-kcal').value = m.kcal;
+            document.getElementById('meal-form-title').textContent = 'Editando atalho';
+            document.getElementById('meal-cancel-btn').classList.remove('hidden');
+            document.getElementById('meal-name').focus();
+        }
+        function deleteMealPreset(id) {
+            const m = mealPresets.find(x => x.id === id);
+            if (!m) return;
+            openConfirmModal('Excluir atalho', `Excluir o atalho "${m.name}"? Os registros já feitos com ele continuam no histórico.`, () => {
+                mealPresets = mealPresets.filter(x => x.id !== id);
+                saveMeals();
+                if (mealEditingId === id) resetMealForm(); else renderMealsManage();
+                renderMealPresets();
+            });
+        }
+
+        /* ---------- Histórico: paginação e filtros rápidos ---------- */
+        let historyLimit = 30;
+        const HC_ON = ['bg-teal-600', 'text-white', 'border-teal-600'];
+        const HC_OFF = ['bg-white', 'dark:bg-slate-700', 'text-slate-600', 'dark:text-slate-200', 'border-slate-300', 'dark:border-slate-600'];
+        function syncHistoryChips() {
+            const cat = document.getElementById('history-category-filter').value;
+            const mon = document.getElementById('history-month-filter').value;
+            const thisMonth = todayKey().slice(0, 7);
+            const state = { 'hc-all': cat === 'all' && mon === 'all', 'hc-vitals': cat === 'vitals', 'hc-body': cat === 'body', 'hc-habits': cat === 'habits', 'hc-month': mon === thisMonth };
+            Object.entries(state).forEach(([id, on]) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                HC_ON.forEach(c => el.classList.toggle(c, on));
+                HC_OFF.forEach(c => el.classList.toggle(c, !on));
+                el.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+        }
+        function resetHistoryLimit() { historyLimit = 30; syncHistoryChips(); renderTable(); }
+        function showMoreHistory() { historyLimit += 30; renderTable(); }
+        function setHistoryCat(v) {
+            document.getElementById('history-category-filter').value = v;
+            if (v === 'all') document.getElementById('history-month-filter').value = 'all';
+            document.getElementById('history-search').value = v === 'all' ? '' : document.getElementById('history-search').value;
+            resetHistoryLimit();
+        }
+        function toggleHistoryMonth() {
+            const sel = document.getElementById('history-month-filter'), key = todayKey().slice(0, 7);
+            if (sel.value === key) sel.value = 'all';
+            else if ([...sel.options].some(o => o.value === key)) sel.value = key;
+            else return showToast('Ainda não há registros neste mês.', 'info');
+            resetHistoryLimit();
+        }
+
+        /* ---------- Compartilhar (menu do celular) ---------- */
+        function buildBackupPayload() {
+            return { app: 'VitalTrack', exportedAt: new Date().toISOString(), profiles, records: allRecords, meds, medLog, meals: mealPresets };
+        }
+        async function shareFile({ title, text, fileName, mime, content, textFallback }) {
+            try {
+                if (navigator.share) {
+                    for (const type of [mime, 'text/plain']) {
+                        const file = new File([content], fileName, { type });
+                        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title, text, files: [file] }); return 'shared'; }
+                    }
+                    if (textFallback) { await navigator.share({ title, text }); return 'text'; }
+                }
+            } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; }
+            return 'unsupported';
+        }
+        async function shareBackup() {
+            const content = JSON.stringify(buildBackupPayload(), null, 2);
+            const r = await shareFile({ title: 'Backup VitalTrack', text: `Backup do VitalTrack (${fmtKey(todayKey())})`, fileName: `vitaltrack_backup_${todayKey()}.json`, mime: 'application/json', content });
+            if (r === 'shared') { markBackup(); showToast('Backup enviado. Guarde essa mensagem em um lugar seguro.'); }
+            else if (r !== 'cancel') { exportJSON(); showToast('Compartilhamento indisponível aqui; o backup foi baixado.', 'info'); }
+        }
+
+        function htmlToText(html) { const d = document.createElement('div'); d.innerHTML = html; return d.textContent.replace(/\s+/g, ' ').trim(); }
+        function reportPeriodLabel(o, start, end, inPeriod) {
+            if (o.period === 'all') return inPeriod.length ? `${fmtKey(dayKey(inPeriod[inPeriod.length - 1].datetime))} a ${fmtKey(dayKey(inPeriod[0].datetime))}` : 'todo o histórico';
+            if (o.period === 'custom') return o.from && o.to ? `${fmtKey(o.from)} a ${fmtKey(o.to)}` : o.from ? `a partir de ${fmtKey(o.from)}` : o.to ? `até ${fmtKey(o.to)}` : 'todo o histórico';
+            return `${fmtKey(start)} a ${fmtKey(end)}`;
+        }
+        function buildReportText() {
+            const { o, start, end, fields, inPeriod, rows } = reportSelection();
+            const prof = getActiveProfile();
+            const L = [`Relatório de Saúde — ${prof.name}`, `Período: ${reportPeriodLabel(o, start, end, inPeriod)}`, `Gerado em ${new Date().toLocaleDateString('pt-BR')}`];
+            if (o.note && o.note.trim()) L.push('', `Anotação: ${o.note.trim()}`);
+            if (o.sections.summary) {
+                const lines = [];
+                fields.forEach(f => (f.stats || []).forEach(s => {
+                    const vals = s.daily ? [...dailyTotals(inPeriod, s.f).values()] : inPeriod.map(s.g).filter(v => v !== null && v !== undefined);
+                    if (!vals.length) return;
+                    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+                    lines.push(`• ${s.l}: média ${fmtNum(avg, s.d)} ${s.u} (mín ${fmtNum(Math.min(...vals), s.d)}, máx ${fmtNum(Math.max(...vals), s.d)})`);
+                }));
+                if (lines.length) L.push('', 'RESUMO', ...lines);
+            }
+            if (o.sections.table && fields.length && rows.length) {
+                const N = 40, shown = rows.slice(0, N);
+                L.push('', `REGISTROS (${shown.length} de ${rows.length})`);
+                shown.forEach(r => {
+                    const d = new Date(r.datetime).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+                    L.push(`${d} — ` + fields.filter(f => f.has(r)).map(f => `${f.th} ${htmlToText(f.cell(r, o.ctx))}`).join(' · '));
+                });
+            }
+            L.push('', 'Informativo; não substitui avaliação médica. Gerado pelo VitalTrack.');
+            return L.join('\n');
+        }
+        async function shareReport() {
+            const { fields, rows } = reportSelection();
+            if (!fields.length) return showToast('Selecione ao menos um campo para compartilhar.', 'error');
+            if (!rows.length) return showToast('Nenhum registro no período escolhido.', 'error');
+            const text = buildReportText(), csv = buildCsv();
+            const r = await shareFile({ title: 'Relatório de Saúde', text, fileName: `saude-${todayKey()}.csv`, mime: 'text/csv', content: csv.content, textFallback: true });
+            if (r === 'shared' || r === 'text' || r === 'cancel') return;
+            try { await navigator.clipboard.writeText(text); showToast('Resumo copiado. Cole onde quiser enviar.'); }
+            catch (e) { exportCSV(); }
+        }
+
         /* ---------- Medicamentos (checklist diário) ---------- */
         const MEDS_KEY = 'vitaltrack_meds_v1';
         const MEDLOG_KEY = 'vitaltrack_medlog_v1';
@@ -3611,6 +4471,8 @@
                 localStorage.setItem(MEDS_KEY, JSON.stringify(meds));
                 localStorage.setItem(MEDLOG_KEY, JSON.stringify(medLog));
             } catch (e) { showToast('Não foi possível salvar os medicamentos.', 'error'); }
+            syncTouch('meds');
+            syncTouchMedLog();
         }
 
         function profileMeds() { return meds.filter(m => m.profileId === activeProfileId); }
@@ -3791,6 +4653,75 @@
             showToast(`+${ml} ml de água registrados`);
         }
 
+        /* ---------- Boas-vindas e aviso de saúde ---------- */
+        const WELCOME_KEY = 'vitaltrack_welcome_v1';
+        function isDefaultProfile(p) {
+            return !!p && p.name === 'Meu Perfil' && !p.height && !p.birthdate && Object.keys(p).filter(k => k.startsWith('target')).every(k => !p[k]);
+        }
+
+        function openWelcome(infoOnly) {
+            const setup = !infoOnly && profiles.length === 1 && isDefaultProfile(profiles[0]) && allRecords.length === 0;
+            document.getElementById('wl-setup').classList.toggle('hidden', !setup);
+            document.getElementById('wl-start-btn').textContent = infoOnly ? 'Fechar' : (setup ? 'Começar' : 'Entendi');
+            const m = document.getElementById('welcome-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeWelcome() {
+            const setupVisible = !document.getElementById('wl-setup').classList.contains('hidden');
+            if (setupVisible) {
+                const name = document.getElementById('wl-name').value.trim();
+                const height = parseFloat(document.getElementById('wl-height').value);
+                const weight = parseFloat(document.getElementById('wl-weight').value);
+                const p = profiles[0];
+                if (name) p.name = name;
+                if (height >= 50 && height <= 250) p.height = height;
+                saveProfiles();
+                if (weight >= 20 && weight <= 400) {
+                    const now = new Date();
+                    allRecords.push(normalizeRecord({ datetime: `${dateKey(now)}T${pad2(now.getHours())}:${pad2(now.getMinutes())}`, weight, profileId: p.id }, p.id));
+                    saveRecords();
+                }
+            }
+            try { localStorage.setItem(WELCOME_KEY, '1'); } catch (e) {}
+            const m = document.getElementById('welcome-modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            renderAll();
+        }
+
+        /* ---------- Alertas prudentes de pressão arterial ---------- */
+        function bpAlertFor(bpRecords) {
+            if (!bpRecords.length) return null;
+            const last = bpRecords[0];
+            if (last.systolic >= 180 || last.diastolic >= 120) return { level: 'crisis', last };
+            const three = bpRecords.slice(0, 3);
+            const days = new Set(three.map(r => dayKey(r.datetime)));
+            if (three.length === 3 && days.size >= 2 && three.every(r => r.systolic >= 140 || r.diastolic >= 90)) return { level: 'high', last, three };
+            if (last.systolic < 90 || last.diastolic < 60) return { level: 'low', last };
+            return null;
+        }
+
+        const BP_CRISIS_TEXT = 'Descanse alguns minutos e meça de novo. Se houver dor no peito, falta de ar, dor de cabeça forte, fraqueza, confusão ou dificuldade para falar, procure atendimento de urgência (SAMU: 192). Mesmo sem sintomas, fale com um médico.';
+
+        function renderBpAlert(bpRecords) {
+            const el = document.getElementById('bp-alert');
+            if (!el) return;
+            const a = bpAlertFor(bpRecords);
+            if (!a) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+            const fmt = r => `${r.systolic}/${r.diastolic}`;
+            const dd = r => new Date(r.datetime).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+            const tone = { crisis: 'bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-900/20 dark:text-rose-200 dark:border-rose-800', high: 'bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-900/20 dark:text-amber-200 dark:border-amber-800', low: 'bg-sky-50 text-sky-900 border border-sky-200 dark:bg-sky-900/20 dark:text-sky-200 dark:border-sky-800' }[a.level];
+            const body = a.level === 'crisis'
+                ? `<b>Pressão muito alta (${fmt(a.last)}).</b> ${BP_CRISIS_TEXT}`
+                : a.level === 'high'
+                    ? `<b>Três medidas seguidas em 140/90 ou acima</b> (${a.three.map(r => `${dd(r)}: ${fmt(r)}`).join(' • ')}). Vale conversar com seu médico; leve o relatório do app.`
+                    : `<b>Última medida abaixo de 90/60 (${fmt(a.last)}).</b> Se houver tontura, desmaio ou mal-estar, procure atendimento. Se for frequente, converse com seu médico.`;
+            el.className = `mt-3 rounded-xl p-3 text-xs leading-relaxed ${tone}`;
+            el.innerHTML = `${body}<span class="block mt-1 opacity-70 text-[10px]">Aviso informativo, não é diagnóstico.</span>`;
+        }
+
         function renderKPIs() {
             const records = getProfileRecords();
             const activeProf = getActiveProfile();
@@ -3869,6 +4800,7 @@
                 kpiBpmEl.textContent = '-- BPM';
                 kpiBpStatusEl.textContent = 'Aguardando dados';
             }
+            renderBpAlert(bpRecords);
 
             const wDaily = dailyTotals(records, 'water'), cDaily = dailyTotals(records, 'calories');
             const week = lastNDaysKeys(7);
@@ -4350,13 +5282,15 @@
             const cards = document.getElementById('history-cards');
             cards.innerHTML = '';
 
+            const moreBox = document.getElementById('history-more');
+            moreBox.classList.add('hidden');
             if (records.length === 0) {
                 emptyState.classList.remove('hidden');
                 return;
             }
             emptyState.classList.add('hidden');
 
-            records.forEach(rec => {
+            records.slice(0, historyLimit).forEach(rec => {
                 const d = new Date(rec.datetime);
                 const dateStr = isNaN(d) ? '' : `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
 
@@ -4404,6 +5338,12 @@
                 `;
                 tbody.appendChild(tr);
             });
+
+            const remaining = records.length - historyLimit;
+            if (remaining > 0) {
+                moreBox.classList.remove('hidden');
+                moreBox.querySelector('button').textContent = `Mostrar mais (${remaining} restantes)`;
+            }
         }
 
         function renderAll() {
@@ -4413,65 +5353,213 @@
             renderCharts();
             renderTable();
             renderMeds();
+            renderMealPresets();
+        }
+
+        /* ---------- Relatório com filtros ---------- */
+        const REPORT_PREFS_KEY = 'vitaltrack_report_prefs_v1';
+        const REPORT_FIELDS = [
+            { id: 'bp', group: 'Sinais vitais', label: 'Pressão arterial', th: 'Pressão', has: r => r.systolic !== null || r.diastolic !== null,
+              cell: (r, c) => `${r.systolic ?? '–'}/${r.diastolic ?? '–'} mmHg` + (c && bpContext(r) ? `<span class="block text-[10px] text-slate-500">${esc(bpContext(r))}</span>` : ''),
+              stats: [{ l: 'Pressão sistólica', g: r => r.systolic, u: 'mmHg', d: 0 }, { l: 'Pressão diastólica', g: r => r.diastolic, u: 'mmHg', d: 0 }],
+              csv: [['Sistolica', r => r.systolic], ['Diastolica', r => r.diastolic]], csvCtx: [['PA_braco', r => BP_ARM[r.bpArm] || ''], ['PA_posicao', r => BP_POS[r.bpPosition] || '']] },
+            { id: 'hr', group: 'Sinais vitais', label: 'Frequência cardíaca', th: 'BPM', has: r => r.bpm !== null, cell: r => `${r.bpm} bpm`,
+              stats: [{ l: 'Frequência cardíaca', g: r => r.bpm, u: 'bpm', d: 0 }], csv: [['BPM', r => r.bpm]] },
+            { id: 'glu', group: 'Sinais vitais', label: 'Glicemia', th: 'Glicemia', has: r => r.glucose !== null,
+              cell: (r, c) => `${r.glucose} mg/dL` + (c && GLU_CTX[r.glucoseContext] ? `<span class="block text-[10px] text-slate-500">${GLU_CTX[r.glucoseContext]}</span>` : ''),
+              stats: [{ l: 'Glicemia', g: r => r.glucose, u: 'mg/dL', d: 0 }], csv: [['Glicose', r => r.glucose]], csvCtx: [['Glicemia_momento', r => GLU_CTX[r.glucoseContext] || '']] },
+            { id: 'weight', group: 'Corpo', label: 'Peso', th: 'Peso', has: r => r.weight !== null, cell: r => `${fmtNum(r.weight)} kg`,
+              stats: [{ l: 'Peso', g: r => r.weight, u: 'kg', d: 1 }], csv: [['Peso', r => r.weight]] },
+            { id: 'bodyfat', group: 'Corpo', label: 'Gordura corporal', th: 'Gordura', has: r => r.bodyfat !== null, cell: r => `${fmtNum(r.bodyfat)}%`,
+              stats: [{ l: 'Gordura corporal', g: r => r.bodyfat, u: '%', d: 1 }], csv: [['Gordura', r => r.bodyfat]] },
+            { id: 'waist', group: 'Corpo', label: 'Cintura', th: 'Cintura', has: r => r.waist !== null, cell: r => `${fmtNum(r.waist)} cm`,
+              stats: [{ l: 'Cintura', g: r => r.waist, u: 'cm', d: 1 }], csv: [['Cintura', r => r.waist]] },
+            { id: 'abdomen', group: 'Corpo', label: 'Abdômen', th: 'Abdômen', has: r => r.abdomen !== null, cell: r => `${fmtNum(r.abdomen)} cm`,
+              stats: [{ l: 'Abdômen', g: r => r.abdomen, u: 'cm', d: 1 }], csv: [['Abdomen', r => r.abdomen]] },
+            { id: 'water', group: 'Hábitos', label: 'Água', th: 'Água', has: r => r.water !== null, cell: r => `${fmtNum(r.water, 2)} L`,
+              stats: [{ l: 'Água por dia', f: 'water', daily: true, u: 'L', d: 2 }], csv: [['Agua', r => r.water]] },
+            { id: 'calories', group: 'Hábitos', label: 'Calorias', th: 'Calorias', has: r => r.calories !== null, cell: r => `${Math.round(r.calories)} kcal`,
+              stats: [{ l: 'Calorias por dia', f: 'calories', daily: true, u: 'kcal', d: 0 }], csv: [['Calorias', r => r.calories]] },
+            { id: 'sleep', group: 'Hábitos', label: 'Sono', th: 'Sono', has: r => r.sleepHours !== null || !!r.sleepQuality,
+              cell: r => [r.sleepHours !== null ? `${fmtNum(r.sleepHours)} h` : '', r.sleepQuality ? esc(r.sleepQuality) : ''].filter(Boolean).join(' · '),
+              stats: [{ l: 'Sono por dia', f: 'sleepHours', daily: true, u: 'h', d: 1 }], csv: [['Sono_h', r => r.sleepHours], ['Sono_qualidade', r => r.sleepQuality]] },
+            { id: 'activity', group: 'Hábitos', label: 'Atividade física', th: 'Atividade', has: r => !!r.activity, cell: r => esc(r.activity), csv: [['Atividade', r => r.activity]] },
+            { id: 'notes', group: 'Outros', label: 'Observações', th: 'Observações', has: r => !!r.notes, cell: r => esc(r.notes), csv: [['Observacoes', r => r.notes]] }
+        ];
+
+        function defaultReportOpts() {
+            return { period: 'all', from: '', to: '', fields: REPORT_FIELDS.map(f => f.id), ctx: true, sections: { summary: true, table: true, meds: true }, onlyWithData: true, order: 'desc', note: '' };
+        }
+        let reportOpts = defaultReportOpts();
+        try {
+            const saved = JSON.parse(localStorage.getItem(REPORT_PREFS_KEY) || 'null');
+            if (saved && typeof saved === 'object') reportOpts = { ...reportOpts, ...saved, sections: { ...reportOpts.sections, ...(saved.sections || {}) }, note: '' };
+        } catch (e) {}
+        function saveReportOpts() { try { const { note, ...rest } = reportOpts; localStorage.setItem(REPORT_PREFS_KEY, JSON.stringify(rest)); } catch (e) {} }
+
+        function reportRange(o) {
+            const tk = todayKey();
+            if (o.period === '7' || o.period === '30' || o.period === '90') return { start: lastNDaysKeys(+o.period)[0], end: tk };
+            if (o.period === 'month') return { start: tk.slice(0, 8) + '01', end: tk };
+            if (o.period === 'custom') return { start: o.from || '0000-01-01', end: o.to || '9999-12-31' };
+            return { start: '0000-01-01', end: '9999-12-31' };
+        }
+        const fmtKey = k => `${k.slice(8, 10)}/${k.slice(5, 7)}/${k.slice(0, 4)}`;
+
+        function reportSelection() {
+            const o = reportOpts, { start, end } = reportRange(o);
+            const fields = REPORT_FIELDS.filter(f => o.fields.includes(f.id));
+            const inPeriod = getProfileRecords().filter(r => { const k = dayKey(r.datetime); return k >= start && k <= end; });
+            let rows = o.onlyWithData ? inPeriod.filter(r => fields.some(f => f.has(r))) : inPeriod.slice();
+            if (o.order === 'asc') rows = rows.slice().reverse();
+            return { o, start, end, fields, inPeriod, rows };
+        }
+
+        function medAdherence(m, start, end) {
+            const prefix = m.id + '|';
+            const days = Object.keys(medLog).filter(k => k.startsWith(prefix)).map(k => k.split('|')[1]).sort();
+            if (!days.length) return null;
+            const tk = todayKey();
+            const from = days[0] > start ? days[0] : start, to = end < tk ? end : tk;
+            if (from > to) return null;
+            const toD = k => new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
+            const n = Math.round((toD(to) - toD(from)) / 864e5) + 1;
+            const now = new Date(), nowHM = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+            const lastDay = to === tk ? m.times.filter(t => t <= nowHM).length : m.times.length;
+            const planned = (n - 1) * m.times.length + lastDay;
+            const taken = Object.keys(medLog).filter(k => { if (!k.startsWith(prefix)) return false; const d = k.split('|')[1]; return d >= from && d <= to; }).length;
+            return { taken, planned, from };
         }
 
         function buildMedicalReportHTML() {
+            const { o, start, end, fields, inPeriod, rows } = reportSelection();
             const prof = getActiveProfile();
-            const records = getFilteredProfileRecords();
-            const todayStr = new Date().toLocaleDateString('pt-BR');
+            const th = 'py-2 px-2', td = 'py-2 px-2 align-top';
+            const dtStr = r => new Date(r.datetime).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-            const rows = records.map(r => `
-                <tr class="border-b border-slate-200 text-xs">
-                    <td class="py-2 px-2">${new Date(r.datetime).toLocaleDateString('pt-BR')}</td>
-                    <td class="py-2 px-2">${r.systolic ? `${r.systolic}/${r.diastolic} mmHg` : '-'}</td>
-                    <td class="py-2 px-2">${r.bpm ? `${r.bpm} bpm` : '-'}</td>
-                    <td class="py-2 px-2">${r.glucose ? `${r.glucose} mg/dL` : '-'}</td>
-                    <td class="py-2 px-2">${r.weight ? `${r.weight} kg` : '-'}</td>
-                    <td class="py-2 px-2">${r.waist ? `${r.waist} cm` : '-'}</td>
-                    <td class="py-2 px-2">${esc(r.notes) || '-'}</td>
-                </tr>
-            `).join('');
+            let periodLabel;
+            if (o.period === 'all') periodLabel = inPeriod.length ? `Todo o histórico (${fmtKey(dayKey(inPeriod[inPeriod.length - 1].datetime))} a ${fmtKey(dayKey(inPeriod[0].datetime))})` : 'Todo o histórico';
+            else if (o.period === 'custom') periodLabel = (o.from && o.to) ? `${fmtKey(o.from)} a ${fmtKey(o.to)}` : o.from ? `A partir de ${fmtKey(o.from)}` : o.to ? `Até ${fmtKey(o.to)}` : 'Todo o histórico';
+            else periodLabel = `${fmtKey(start)} a ${fmtKey(end)}`;
 
-            return `
+            const info = [prof.height ? `Altura: ${prof.height} cm` : '', prof.birthdate ? `Idade: ${calculateAge(prof.birthdate)} anos` : ''].filter(Boolean).join(' • ');
+            let html = `
                 <div class="font-sans text-slate-900 space-y-6">
-                    <div class="border-b-2 border-teal-600 pb-4 flex justify-between items-end">
+                    <div class="border-b-2 border-teal-600 pb-4 flex justify-between items-end gap-4">
                         <div>
-                            <h1 class="text-2xl font-bold">Relatório Médico - VitalTrack</h1>
+                            <h1 class="text-2xl font-bold">Relatório de Saúde - VitalTrack</h1>
                             <p class="text-sm font-semibold mt-1">${esc(prof.name)} ${prof.relation ? `(${esc(prof.relation)})` : ''}</p>
+                            ${info ? `<p class="text-xs text-slate-500">${esc(info)}</p>` : ''}
+                            <p class="text-xs text-slate-600 mt-1">Período: ${periodLabel}</p>
                         </div>
-                        <div class="text-right text-xs text-slate-500">Emitido em: ${todayStr}</div>
-                    </div>
-                    <table class="w-full text-left border-collapse border border-slate-300">
-                        <thead>
-                            <tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-bold uppercase">
-                                <th class="py-2 px-2">Data</th>
-                                <th class="py-2 px-2">Pressão</th>
-                                <th class="py-2 px-2">BPM</th>
-                                <th class="py-2 px-2">Glicemia</th>
-                                <th class="py-2 px-2">Peso</th>
-                                <th class="py-2 px-2">Cintura</th>
-                                <th class="py-2 px-2">Observações</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rows}</tbody>
-                    </table>
-                </div>
-            `;
+                        <div class="text-right text-xs text-slate-500 shrink-0">Emitido em: ${new Date().toLocaleDateString('pt-BR')}</div>
+                    </div>`;
+            if (o.note && o.note.trim()) html += `<div class="rounded-lg border border-slate-300 bg-slate-50 p-3 text-sm"><p class="text-[11px] font-bold uppercase text-slate-500 mb-1">Anotação</p><p class="whitespace-pre-line">${esc(o.note.trim())}</p></div>`;
+
+            if (!fields.length && !o.sections.meds) html += '<p class="text-sm text-slate-500">Selecione ao menos um item para incluir no relatório.</p>';
+
+            // Resumo estatístico
+            if (o.sections.summary && fields.length) {
+                const stats = [];
+                fields.forEach(f => (f.stats || []).forEach(s => {
+                    const vals = s.daily ? [...dailyTotals(inPeriod, s.f).values()] : inPeriod.map(s.g).filter(v => v !== null && v !== undefined);
+                    if (vals.length) stats.push({ s, n: vals.length, avg: vals.reduce((a, b) => a + b, 0) / vals.length, min: Math.min(...vals), max: Math.max(...vals), daily: !!s.daily });
+                }));
+                if (stats.length) html += `
+                    <div>
+                        <h2 class="text-sm font-bold mb-2">Resumo do período</h2>
+                        <table class="w-full text-left border-collapse border border-slate-300">
+                            <thead><tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-bold uppercase"><th class="${th}">Indicador</th><th class="${th}">Medições</th><th class="${th}">Média</th><th class="${th}">Mínimo</th><th class="${th}">Máximo</th></tr></thead>
+                            <tbody>${stats.map(x => `<tr class="border-b border-slate-200 text-xs" style="break-inside:avoid"><td class="${td}">${x.s.l}</td><td class="${td}">${x.n}${x.daily ? ' dia(s)' : ''}</td><td class="${td} font-semibold">${fmtNum(x.avg, x.s.d)} ${x.s.u}</td><td class="${td}">${fmtNum(x.min, x.s.d)}</td><td class="${td}">${fmtNum(x.max, x.s.d)}</td></tr>`).join('')}</tbody>
+                        </table>
+                    </div>`;
+            }
+
+            // Tabela de registros
+            if (o.sections.table && fields.length) {
+                html += `
+                    <div>
+                        <h2 class="text-sm font-bold mb-2">Registros (${rows.length})</h2>
+                        ${rows.length ? `<table class="w-full text-left border-collapse border border-slate-300">
+                            <thead><tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-bold uppercase"><th class="${th}">Data</th>${fields.map(f => `<th class="${th}">${f.th}</th>`).join('')}</tr></thead>
+                            <tbody>${rows.map(r => `<tr class="border-b border-slate-200 text-xs" style="break-inside:avoid"><td class="${td} whitespace-nowrap">${dtStr(r)}</td>${fields.map(f => `<td class="${td}">${f.has(r) ? f.cell(r, o.ctx) : '-'}</td>`).join('')}</tr>`).join('')}</tbody>
+                        </table>` : '<p class="text-xs text-slate-500">Nenhum registro neste período com os campos escolhidos.</p>'}
+                    </div>`;
+            }
+
+            // Medicamentos
+            const pm = profileMeds();
+            if (o.sections.meds && pm.length) {
+                html += `
+                    <div>
+                        <h2 class="text-sm font-bold mb-2">Medicamentos em uso</h2>
+                        <table class="w-full text-left border-collapse border border-slate-300">
+                            <thead><tr class="bg-slate-100 border-b border-slate-300 text-[11px] font-bold uppercase"><th class="${th}">Medicamento</th><th class="${th}">Dose</th><th class="${th}">Horários</th><th class="${th}">Doses tomadas no período</th></tr></thead>
+                            <tbody>${pm.map(m => { const a = medAdherence(m, start, end); return `<tr class="border-b border-slate-200 text-xs" style="break-inside:avoid"><td class="${td} font-semibold">${esc(m.name)}</td><td class="${td}">${m.dose ? esc(m.dose) : '-'}</td><td class="${td}">${m.times.map(esc).join(' • ')}</td><td class="${td}">${a ? `${a.taken} de ${a.planned} previstas (${Math.round(a.taken / Math.max(1, a.planned) * 100)}%) desde ${fmtKey(a.from)}` : 'sem doses marcadas'}</td></tr>`; }).join('')}</tbody>
+                        </table>
+                        <p class="text-[10px] text-slate-400 mt-1">Doses contadas a partir do primeiro dia em que o medicamento foi marcado no app.</p>
+                    </div>`;
+            }
+
+            html += `<p class="text-[10px] text-slate-400 border-t border-slate-200 pt-3">Relatório gerado pelo VitalTrack a partir de dados informados pelo próprio usuário. É apenas informativo e não substitui avaliação médica.</p></div>`;
+            return html;
         }
 
-        function openReportModal() {
+        function renderReportControls() {
+            const g = id => document.getElementById(id), o = reportOpts;
+            const groups = {};
+            REPORT_FIELDS.forEach(f => (groups[f.group] = groups[f.group] || []).push(f));
+            g('rp-fields').innerHTML = Object.entries(groups).map(([name, list]) => `
+                <div><p class="text-[10px] uppercase tracking-wide font-bold text-slate-400 mb-1">${name}</p>
+                <div class="flex flex-wrap gap-2">${list.map(f => `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-xs text-slate-700 dark:text-slate-200"><input type="checkbox" data-rf="${f.id}" onchange="onReportOptsChange()" class="accent-teal-600 w-3.5 h-3.5" ${o.fields.includes(f.id) ? 'checked' : ''}> ${f.label}</label>`).join('')}</div></div>`).join('');
+            g('rp-period').value = o.period; g('rp-from').value = o.from; g('rp-to').value = o.to;
+            g('rp-order').value = o.order; g('rp-ctx').checked = o.ctx; g('rp-only').checked = o.onlyWithData;
+            g('rp-sec-summary').checked = o.sections.summary; g('rp-sec-table').checked = o.sections.table; g('rp-sec-meds').checked = o.sections.meds;
+            g('rp-note').value = o.note || '';
+            g('rp-custom').classList.toggle('hidden', o.period !== 'custom');
+        }
+
+        function updateReport() {
             const html = buildMedicalReportHTML();
             document.getElementById('report-modal-body').innerHTML = html;
             document.getElementById('printable-area').innerHTML = html;
+            const { inPeriod, rows, fields } = reportSelection();
+            document.getElementById('rp-count').textContent = fields.length ? `${rows.length} registro(s) no relatório • ${inPeriod.length} no período` : 'Nenhum campo selecionado';
+        }
+
+        function onReportOptsChange() {
+            const g = id => document.getElementById(id);
+            reportOpts = {
+                period: g('rp-period').value, from: g('rp-from').value, to: g('rp-to').value,
+                fields: [...document.querySelectorAll('#rp-fields input:checked')].map(i => i.dataset.rf),
+                ctx: g('rp-ctx').checked, onlyWithData: g('rp-only').checked, order: g('rp-order').value,
+                sections: { summary: g('rp-sec-summary').checked, table: g('rp-sec-table').checked, meds: g('rp-sec-meds').checked },
+                note: g('rp-note').value
+            };
+            g('rp-custom').classList.toggle('hidden', reportOpts.period !== 'custom');
+            saveReportOpts();
+            updateReport();
+        }
+
+        function setReportFields(all) {
+            document.querySelectorAll('#rp-fields input').forEach(i => { i.checked = all; });
+            onReportOptsChange();
+        }
+
+        function openReportModal() {
+            renderReportControls();
+            updateReport();
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
         }
 
         function closeReportModal() {
             const modal = document.getElementById('report-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
         }
 
         function triggerPrintReport() {
@@ -4509,22 +5597,26 @@
             return `"${s}"`;
         }
 
-        function exportCSV() {
-            const records = getProfileRecords();
-            const prof = getActiveProfile();
-            if (records.length === 0) return showToast('Sem dados para exportar.', 'error');
+        function buildCsv() {
+            const { o, fields, rows } = reportSelection();
+            const cols = [['Data_Hora', r => r.datetime]];
+            fields.forEach(f => { f.csv.forEach(c => cols.push(c)); if (o.ctx && f.csvCtx) f.csvCtx.forEach(c => cols.push(c)); });
+            const lines = rows.map(r => cols.map(([, fn]) => csvCell(fn(r))).join(';'));
+            return { content: '\uFEFF' + [cols.map(c => c[0]).join(';'), ...lines].join('\n'), rows };
+        }
 
-            const headers = ['Data_Hora', 'Sistolica', 'Diastolica', 'BPM', 'Glicose', 'Peso', 'Gordura', 'Cintura', 'Abdomen', 'Agua', 'Calorias', 'Sono_h', 'Sono_qualidade', 'Atividade', 'Observacoes', 'Glicemia_momento', 'PA_braco', 'PA_posicao'];
-            const rows = records.map(r => [
-                r.datetime, r.systolic, r.diastolic, r.bpm, r.glucose, r.weight, r.bodyfat, r.waist, r.abdomen,
-                r.water, r.calories, r.sleepHours, r.sleepQuality, r.activity, r.notes, GLU_CTX[r.glucoseContext] || '', BP_ARM[r.bpArm] || '', BP_POS[r.bpPosition] || ''
-            ].map(csvCell).join(';'));
-            const blob = new Blob(['\uFEFF' + [headers.join(';'), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-            downloadBlob(blob, `saude-${prof.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`);
+        function exportCSV() {
+            const { fields, rows } = reportSelection();
+            const prof = getActiveProfile();
+            if (!fields.length) return showToast('Selecione ao menos um campo para exportar.', 'error');
+            if (!rows.length) return showToast('Nenhum registro no período escolhido.', 'error');
+            const blob = new Blob([buildCsv().content], { type: 'text/csv;charset=utf-8;' });
+            downloadBlob(blob, `saude-${prof.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${todayKey()}.csv`);
+            showToast(`CSV com ${rows.length} registro(s) baixado.`);
         }
 
         function exportJSON() {
-            const payload = { app: 'VitalTrack', exportedAt: new Date().toISOString(), profiles, records: allRecords, meds, medLog };
+            const payload = buildBackupPayload();
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             downloadBlob(blob, `vitaltrack_backup_${todayKey()}.json`);
             markBackup();
@@ -4569,6 +5661,8 @@
                             medLog = (parsed.medLog && typeof parsed.medLog === 'object' && !Array.isArray(parsed.medLog)) ? parsed.medLog : {};
                             saveMeds();
                         }
+                        mealPresets = Array.isArray(parsed.meals) ? parsed.meals.filter(m => m && m.id && m.name && m.kcal > 0) : [];
+                        saveMeals();
                         saveProfiles();
                         saveRecords();
                         resetForm();
