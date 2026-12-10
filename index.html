@@ -32,6 +32,7 @@
     --color-amber-900: oklch(41.4% 0.112 45.904);
     --color-emerald-50: oklch(97.9% 0.021 166.113);
     --color-emerald-100: oklch(95% 0.052 163.051);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
     --color-emerald-300: oklch(84.5% 0.143 164.978);
     --color-emerald-500: oklch(69.6% 0.17 162.48);
     --color-emerald-600: oklch(59.6% 0.145 163.225);
@@ -1232,6 +1233,12 @@
   .text-sky-800 {
     color: var(--color-sky-800);
   }
+  .text-sky-800\/90 {
+    color: color-mix(in srgb, oklch(44.3% 0.11 240.79) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-sky-800) 90%, transparent);
+    }
+  }
   .text-sky-900 {
     color: var(--color-sky-900);
   }
@@ -1476,6 +1483,9 @@
   .active\:scale-\[0\.99\]:active {
     scale: 0.99;
   }
+  .disabled\:opacity-50:disabled {
+    opacity: 50%;
+  }
   @media (width >= 40rem) {
     .sm\:order-3 {
       order: 3;
@@ -1652,6 +1662,12 @@
       background-color: color-mix(in oklab, var(--color-emerald-900) 30%, transparent);
     }
   }
+  .dark\:bg-emerald-900\/40:where(.dark, .dark *) {
+    background-color: color-mix(in srgb, oklch(37.8% 0.077 168.94) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-900) 40%, transparent);
+    }
+  }
   .dark\:bg-indigo-900\/40:where(.dark, .dark *) {
     background-color: color-mix(in srgb, oklch(35.9% 0.144 278.697) 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1817,6 +1833,9 @@
   .dark\:text-amber-400:where(.dark, .dark *) {
     color: var(--color-amber-400);
   }
+  .dark\:text-emerald-200:where(.dark, .dark *) {
+    color: var(--color-emerald-200);
+  }
   .dark\:text-emerald-300:where(.dark, .dark *) {
     color: var(--color-emerald-300);
   }
@@ -1840,6 +1859,12 @@
   }
   .dark\:text-sky-200:where(.dark, .dark *) {
     color: var(--color-sky-200);
+  }
+  .dark\:text-sky-200\/80:where(.dark, .dark *) {
+    color: color-mix(in srgb, oklch(90.1% 0.058 230.902) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-sky-200) 80%, transparent);
+    }
   }
   .dark\:text-sky-300:where(.dark, .dark *) {
     color: var(--color-sky-300);
@@ -2279,6 +2304,18 @@
             </div>
             <div class="p-5 space-y-5">
                 <div id="meds-manage-list" class="space-y-2"></div>
+                <div id="med-alarm-box" class="rounded-2xl border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-900/20 p-4 space-y-2.5 text-xs text-sky-900 dark:text-sky-200">
+                    <p class="font-bold flex items-center gap-2"><i class="fa-solid fa-cloud"></i> Alarmes no calendário do celular</p>
+                    <p>Gera um arquivo de calendário com alarmes diários nos horários dos remédios. Só entram os remédios <b>sem alarme ainda</b>; os que já têm alarme ativo não são duplicados.</p>
+                    <p id="med-alarm-summary" class="font-semibold"></p>
+                    <button type="button" id="med-alarm-btn" onclick="exportMedAlarms(false)" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold disabled:opacity-50">Adicionar ao calendário</button>
+                    <button type="button" id="med-alarm-all-btn" onclick="exportMedAlarms(true)" class="underline text-[11px] font-semibold">Exportar todos de novo (sem duplicar)</button>
+                    <ul class="list-disc pl-5 space-y-1 text-[11px] text-sky-800/90 dark:text-sky-200/80">
+                        <li>Abra o arquivo baixado e escolha o app de calendário para adicionar.</li>
+                        <li>No Google Agenda, o lembrete segue as notificações padrão do calendário, e o alarme do arquivo pode ser ignorado. Se não tocar, confira em Configurações > seu calendário > Notificações de evento. O Calendário da Apple respeita o alarme do arquivo.</li>
+                        <li>Os alarmes se repetem todo dia, sem data final. Ao excluir um remédio ou parar o tratamento, apague os eventos no calendário: o app não consegue removê-los de lá.</li>
+                    </ul>
+                </div>
                 <div class="rounded-2xl bg-slate-50 dark:bg-slate-700/30 border border-slate-200 dark:border-slate-700 p-4 space-y-3">
                     <p id="med-form-title" class="text-xs font-bold uppercase tracking-wide text-teal-700 dark:text-teal-400">Novo medicamento</p>
                     <div>
@@ -4446,6 +4483,69 @@
             catch (e) { exportCSV(); }
         }
 
+        /* ---------- Alarmes no calendário (arquivo .ics) ---------- */
+        const MEDALARM_KEY = 'vitaltrack_medalarms_v1';
+        let medAlarms = {};
+        try { const a = JSON.parse(localStorage.getItem(MEDALARM_KEY) || '{}'); if (a && typeof a === 'object' && !Array.isArray(a)) medAlarms = a; } catch (e) {}
+        function saveMedAlarms() { try { localStorage.setItem(MEDALARM_KEY, JSON.stringify(medAlarms)); } catch (e) {} }
+        function medSig(m) { return JSON.stringify([m.name, m.dose || '', m.times.slice().sort()]); }
+        function medAlarmStatus(m) { const s = medAlarms[m.id]; return !s ? 'new' : (s.sig === medSig(m) ? 'active' : 'changed'); }
+
+        function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+        function icsFold(line) {
+            const enc = new TextEncoder(), parts = [];
+            let cur = '', bytes = 0;
+            for (const ch of line) {
+                const b = enc.encode(ch).length;
+                if (bytes + b > 75) { parts.push(cur); cur = ' ' + ch; bytes = 1 + b; } else { cur += ch; bytes += b; }
+            }
+            parts.push(cur);
+            return parts.join('\r\n');
+        }
+        const icsLocal = d => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+
+        function buildMedIcs(items) {
+            const n = new Date();
+            const stamp = `${n.getUTCFullYear()}${pad2(n.getUTCMonth() + 1)}${pad2(n.getUTCDate())}T${pad2(n.getUTCHours())}${pad2(n.getUTCMinutes())}${pad2(n.getUTCSeconds())}Z`;
+            const multi = profiles.length > 1, owner = multi ? ` (${getActiveProfile().name})` : '';
+            const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VitalTrack//Medicamentos//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:VitalTrack - Medicamentos'];
+            const event = (m, t, seq, start, cancelled) => {
+                const [hh, mm] = t.split(':').map(Number);
+                const y = +start.slice(0, 4), mo = +start.slice(4, 6) - 1, d = +start.slice(6, 8);
+                const dtStart = new Date(y, mo, d, hh, mm), dtEnd = new Date(y, mo, d, hh, mm + 15);
+                const title = `Tomar ${m.name}${m.dose ? ' (' + m.dose + ')' : ''}${owner}`;
+                L.push('BEGIN:VEVENT', `UID:vitaltrack-${m.id}-${t.replace(':', '')}@vitaltrack.local`, `DTSTAMP:${stamp}`, `SEQUENCE:${seq}`,
+                    `DTSTART:${icsLocal(dtStart)}`, `DTEND:${icsLocal(dtEnd)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${icsEsc(title)}`,
+                    `DESCRIPTION:${icsEsc('Registre a dose no VitalTrack ao tomar.')}`, 'TRANSP:TRANSPARENT', `STATUS:${cancelled ? 'CANCELLED' : 'CONFIRMED'}`);
+                if (!cancelled) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc('Tomar ' + m.name)}`, 'TRIGGER:PT0S', 'END:VALARM');
+                L.push('END:VEVENT');
+            };
+            items.forEach(({ m, seq, start, cancelTimes }) => {
+                m.times.forEach(t => event(m, t, seq, start, false));
+                cancelTimes.forEach(t => event(m, t, seq, start, true));
+            });
+            L.push('END:VCALENDAR');
+            return L.map(icsFold).join('\r\n') + '\r\n';
+        }
+
+        function exportMedAlarms(all) {
+            const list = profileMeds();
+            const targets = all ? list : list.filter(m => medAlarmStatus(m) !== 'active');
+            if (!targets.length) return showToast(list.length ? 'Todos os alarmes já foram adicionados.' : 'Cadastre um medicamento primeiro.', 'info');
+            const today = dateKey(new Date()).replace(/-/g, '');
+            const items = targets.map(m => {
+                const prev = medAlarms[m.id];
+                return { m, seq: (prev ? prev.seq : 0) + 1, start: prev ? prev.start : today, cancelTimes: prev ? prev.times.filter(t => !m.times.includes(t)) : [] };
+            });
+            const blob = new Blob([buildMedIcs(items)], { type: 'text/calendar;charset=utf-8' });
+            downloadBlob(blob, `vitaltrack-medicamentos-${todayKey()}.ics`);
+            items.forEach(({ m, seq, start }) => { medAlarms[m.id] = { sig: medSig(m), times: m.times.slice(), seq, start, exportedAt: Date.now() }; });
+            saveMedAlarms();
+            renderMedsManage();
+            const kept = list.length - targets.length;
+            showToast(`Arquivo gerado com ${targets.length} remédio(s)${kept ? `; ${kept} já tinha(m) alarme e foi(ram) mantido(s)` : ''}. Abra-o para adicionar ao calendário.`);
+        }
+
         /* ---------- Medicamentos (checklist diário) ---------- */
         const MEDS_KEY = 'vitaltrack_meds_v1';
         const MEDLOG_KEY = 'vitaltrack_medlog_v1';
@@ -4535,10 +4635,18 @@
                     <div class="flex-1 min-w-0">
                         <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">${esc(m.name)}${m.dose ? ' · ' + esc(m.dose) : ''}</p>
                         <p class="text-[11px] text-slate-500 dark:text-slate-400">${m.times.map(esc).join(' • ')}</p>
+                        ${(() => { const s = medAlarmStatus(m); return `<span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${s === 'active' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200' : s === 'changed' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'}">${s === 'active' ? 'Alarme ativo no calendário' : s === 'changed' ? 'Horário alterado: atualizar alarme' : 'Sem alarme no calendário'}</span>`; })()}
                     </div>
                     <button type="button" onclick="editMed('${esc(m.id)}')" aria-label="Editar" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i class="fa-solid fa-pen"></i></button>
                     <button type="button" onclick="deleteMed('${esc(m.id)}')" aria-label="Excluir" class="w-9 h-9 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-trash"></i></button>
                 </div>`).join('') : '<p class="text-xs text-slate-500 dark:text-slate-400">Nenhum medicamento cadastrado ainda.</p>';
+            const pend = list.filter(m => medAlarmStatus(m) !== 'active').length;
+            const sum = document.getElementById('med-alarm-summary'), btn = document.getElementById('med-alarm-btn');
+            document.getElementById('med-alarm-box').classList.toggle('hidden', !list.length);
+            sum.textContent = !list.length ? '' : pend ? `${pend} remédio(s) para adicionar${list.length - pend ? ` • ${list.length - pend} já com alarme ativo` : ''}` : 'Todos os remédios já têm alarme ativo.';
+            btn.disabled = !pend;
+            btn.textContent = pend ? `Adicionar ${pend} ao calendário` : 'Nada novo para adicionar';
+            document.getElementById('med-alarm-all-btn').classList.toggle('hidden', !list.some(m => medAlarmStatus(m) === 'active'));
             document.getElementById('med-times').innerHTML = medTimesDraft.map(t => `<span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200 text-xs font-semibold">${esc(t)}<button type="button" onclick="removeMedTime('${esc(t)}')" aria-label="Remover horário" class="w-5 h-5 rounded-full bg-white/60 dark:bg-slate-800/60 flex items-center justify-center"><i class="fa-solid fa-xmark text-[10px]"></i></button></span>`).join('');
         }
 
@@ -4594,7 +4702,9 @@
         function deleteMed(id) {
             const m = meds.find(x => x.id === id);
             if (!m) return;
-            openConfirmModal('Excluir medicamento', `Excluir "${m.name}" e o seu histórico de doses tomadas?`, () => {
+            const note = medAlarms[id] ? '\n\nAtenção: o alarme já criado no calendário do celular não é apagado automaticamente. Apague-o por lá.' : '';
+            openConfirmModal('Excluir medicamento', `Excluir "${m.name}" e o seu histórico de doses tomadas?${note}`, () => {
+                delete medAlarms[id]; saveMedAlarms();
                 meds = meds.filter(x => x.id !== id);
                 Object.keys(medLog).forEach(k => { if (k.startsWith(id + '|')) delete medLog[k]; });
                 saveMeds();
